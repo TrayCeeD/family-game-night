@@ -1402,6 +1402,48 @@ renderKahootSelectors();
   hostSync.watchLeaderboard(({ players, teamScores, answerCount }) => {
     console.log("Live room update:", { players, teamScores, answerCount });
   });
+  window.fgnPublishTriviaDOM = async (durationSec = 30) => {
+    if (!window.fgnPublishQuestion) return;
+    const qEl = document.getElementById("trivia-q");
+    const catEl = document.getElementById("trivia-cat");
+    const progEl = document.getElementById("trivia-progress");
+    const optButtons = [...document.querySelectorAll("#trivia-opts .t-opt, #trivia-opts button")];
+
+    const prompt = (qEl?.textContent || "").trim();
+    if (!prompt) return;
+
+    const options = optButtons.slice(0, 4).map((b) => (b.textContent || "").trim());
+    const formattedPrompt = options.length
+      ? `${prompt}\nA: ${options[0] || ""} | B: ${options[1] || ""} | C: ${options[2] || ""} | D: ${options[3] || ""}`
+      : prompt;
+
+    const questionId = (progEl?.textContent || "trivia").replace(/\s+/g, "_");
+    const correctIdx = optButtons.findIndex((b) => b.classList.contains("correct"));
+    const letters = ["A", "B", "C", "D"];
+    const answer = correctIdx >= 0 ? letters[correctIdx] : "";
+
+    window.__fgnLastTrivia = { questionId, answer, durationSec };
+    await window.fgnPublishQuestion(
+      {
+        id: questionId,
+        prompt: formattedPrompt,
+        answer,
+        mode: "trivia",
+        category: (catEl?.textContent || "Trivia").trim()
+      },
+      durationSec
+    );
+  };
+
+  window.fgnScoreTriviaDOM = async () => {
+    if (!window.fgnLockAndScore || !window.__fgnLastTrivia) return;
+    const { questionId, answer, durationSec } = window.__fgnLastTrivia;
+    const optButtons = [...document.querySelectorAll("#trivia-opts .t-opt, #trivia-opts button")];
+    const correctIdx = optButtons.findIndex((b) => b.classList.contains("correct"));
+    const letters = ["A", "B", "C", "D"];
+    const finalAnswer = answer || (correctIdx >= 0 ? letters[correctIdx] : "A");
+    return await window.fgnLockAndScore(questionId, finalAnswer, durationSec || 30);
+  };
 </script>
 </body>
 </html>
