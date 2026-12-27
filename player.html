@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Family Game Night — Player Buzzer</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #0f172a; color: #f8fafc; }
+    .card { max-width: 460px; margin: 0 auto; background: #1e293b; border-radius: 14px; padding: 18px; }
+    input, select, button { width: 100%; padding: 12px; margin-top: 8px; border-radius: 10px; border: 0; font-size: 16px; }
+    button { cursor: pointer; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .a { background: #dc2626; color: #fff; }
+    .b { background: #2563eb; color: #fff; }
+    .c { background: #d97706; color: #fff; }
+    .d { background: #16a34a; color: #fff; }
+    .muted { color: #94a3b8; font-size: 14px; }
+    .pill { display: inline-block; background: #334155; padding: 4px 10px; border-radius: 999px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Kahoot Player Controller</h2>
+    <div id="status" class="muted">Enter Room Code, your name, and team.</div>
+
+    <div id="joinBox">
+      <label class="muted">Room Code</label>
+      <input id="roomInput" placeholder="e.g. SIMS26" maxlength="10" />
+      <label class="muted">Your Name</label>
+      <input id="nameInput" placeholder="e.g. Tracey" />
+      <label class="muted">Team</label>
+      <select id="teamInput">
+        <option>Team A</option><option>Team B</option><option>Team C</option>
+        <option>Team D</option><option>Team E</option><option>Team F</option>
+      </select>
+      <button id="joinBtn" style="background:#38bdf8;color:#0f172a;">Join Room</button>
+    </div>
+
+    <div id="playBox" style="display:none;">
+      <p><span id="badge" class="pill"></span> <span id="scoreText" class="pill">0 pts</span></p>
+      <h3 id="qText">Waiting for host to start a question...</h3>
+      <div class="grid">
+        <button class="a" data-ans="A">A</button>
+        <button class="b" data-ans="B">B</button>
+        <button class="c" data-ans="C">C</button>
+        <button class="d" data-ans="D">D</button>
+      </div>
+      <p id="feedback" class="muted"></p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, onValue, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCcJaCh50ThjFjcW1-bnDXDDn1s4Xhud9Y",
+      authDomain: "family-game-night-live.firebaseapp.com",
+      databaseURL: "https://family-game-night-live-default-rtdb.firebaseio.com",
+      projectId: "family-game-night-live",
+      storageBucket: "family-game-night-live.firebasestorage.app",
+      messagingSenderId: "724729038231",
+      appId: "1:724729038231:web:ebfdc33b180e3244e7f0d2",
+      measurementId: "G-8WPKQ0SYDP"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const params = new URLSearchParams(location.search);
+    const roomInput = document.getElementById("roomInput");
+    if (params.get("room")) roomInput.value = params.get("room").toUpperCase();
+
+    let playerId = localStorage.getItem("fgn_player_id") || ("p_" + Math.random().toString(36).slice(2, 9));
+    localStorage.setItem("fgn_player_id", playerId);
+
+    let room = "";
+    let currentQId = null;
+    let lockedQId = null;
+
+    document.getElementById("joinBtn").onclick = async () => {
+      room = roomInput.value.trim().toUpperCase();
+      const name = document.getElementById("nameInput").value.trim() || "Player";
+      const team = document.getElementById("teamInput").value;
+      if (!room) return alert("Enter a Room Code.");
+
+      await set(ref(db, `rooms/${room}/players/${playerId}`), { name, team, score: 0, joinedAt: Date.now() });
+      document.getElementById("joinBox").style.display = "none";
+      document.getElementById("playBox").style.display = "block";
+      document.getElementById("badge").textContent = `${name} • ${team} • ${room}`;
+      document.getElementById("status").textContent = "Connected to host.";
+
+      onValue(ref(db, `rooms/${room}/state`), (snap) => {
+        const s = snap.val();
+        if (!s) return;
+        currentQId = s.questionId || null;
+        document.getElementById("qText").textContent = s.prompt || "Waiting for next question...";
+        if (lockedQId !== currentQId) {
+          document.getElementById("feedback").textContent = s.accepting ? "Tap your answer!" : "Locked.";
+        }
+      });
+
+      onValue(ref(db, `rooms/${room}/players/${playerId}/score`), (snap) => {
+        document.getElementById("scoreText").textContent = `${snap.val() || 0} pts`;
+      });
+    };
+
+    document.querySelectorAll("[data-ans]").forEach((btn) => {
+      btn.onclick = async () => {
+        if (!room || !currentQId) return;
+        if (lockedQId === currentQId) return;
+        lockedQId = currentQId;
+        const ans = btn.dataset.ans;
+        await update(ref(db, `rooms/${room}/answers/${currentQId}/${playerId}`), {
+          answer: ans,
+          submittedAt: Date.now()
+        });
+        document.getElementById("feedback").textContent = `Answer ${ans} locked in!`;
+      };
+    });
+  </script>
+</body>
+</html>
