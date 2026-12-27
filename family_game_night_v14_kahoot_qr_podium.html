@@ -1386,6 +1386,22 @@ renderKahootSelectors();
       <div id="kahoot-modal-body"></div>
     </div>
   </div>
+<script type="module">
+  import { KahootHostSync, firebaseConfig } from "./kahoot-sync.js";
 
+  const hostSync = new KahootHostSync(firebaseConfig, "SIMS26");
+
+  window.fgnPublishQuestion = async (question, durationSec = 30) => {
+    await hostSync.publishQuestion(question, durationSec);
+  };
+
+  window.fgnLockAndScore = async (questionId, correctAnswer, durationSec = 30) => {
+    return await hostSync.lockAndScore(questionId, correctAnswer, 250, 150, durationSec);
+  };
+
+  hostSync.watchLeaderboard(({ players, teamScores, answerCount }) => {
+    console.log("Live room update:", { players, teamScores, answerCount });
+  });
+</script>
 </body>
 </html>
