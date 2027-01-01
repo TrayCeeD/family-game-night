@@ -154,5 +154,47 @@
     window.fgnRenderPlayerState = renderPlayerState;
     renderPlayerState(latestState);
   </script>
+  <script type="module">
+  import { KahootHostSync } from "./kahoot-sync.js";
+
+  const params = new URLSearchParams(location.search);
+  const initialRoom = (params.get("room") || document.getElementById("room-code")?.value || "SIMS26").toUpperCase();
+  let sync = new KahootHostSync(undefined, initialRoom);
+  let unsubscribe = null;
+
+  function connectRoom(code) {
+    const cleanCode = String(code || "SIMS26").trim().toUpperCase();
+    sync = new KahootHostSync(undefined, cleanCode);
+    if (typeof unsubscribe === "function") unsubscribe();
+
+    unsubscribe = sync.watchRoomSync(({ turnState, feed, leaderboard }) => {
+      if (typeof window.fgnRenderPlayerState === "function") {
+        window.fgnRenderPlayerState({
+          ...(turnState || {}),
+          feed: feed || [],
+          leaderboard: leaderboard || []
+        });
+      }
+    });
+  }
+
+  connectRoom(initialRoom);
+
+  window.addEventListener("fgn:player-join", async (e) => {
+    const { code, playerId, name, teamIdx } = e.detail || {};
+    if (code) connectRoom(code);
+    await sync.registerPlayer({ playerId, name, teamIdx }).catch(() => {});
+  });
+
+  window.addEventListener("fgn:player-action", async (e) => {
+    const detail = e.detail || {};
+    const teamIdx = Number(localStorage.getItem("fgn_player_team") || 0);
+    const res = await sync.submitPlayerAction({ ...detail, teamIdx }).catch(() => ({ ok: false }));
+    const statusEl = document.getElementById("status-msg");
+    if (statusEl && res && res.ok === false && res.reason) {
+      statusEl.textContent = `${res.reason} — wait for the host to advance turns.`;
+    }
+  });
+</script>
 </body>
 </html>
