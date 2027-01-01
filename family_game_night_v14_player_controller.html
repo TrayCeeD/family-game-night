@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Game Night — Player Controller</title>
+  <style>
+    :root { --bg:#071226; --card:#102447; --gold:#f5b82e; --text:#f4f7ff; --muted:#9fb2d8; --ok:#22c55e; }
+    * { box-sizing:border-box; font-family:system-ui,-apple-system,sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); padding:16px; }
+    .wrap { max-width:520px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+    .card { background:var(--card); border:1px solid rgba(245,184,46,.35); border-radius:14px; padding:14px; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    input,select,button { border-radius:10px; border:1px solid rgba(255,255,255,.16); padding:10px 12px; font-size:15px; }
+    input,select { background:#0a1933; color:var(--text); flex:1; min-width:120px; }
+    button { background:var(--gold); color:#111; font-weight:700; cursor:pointer; border:none; }
+    button:disabled { opacity:.45; cursor:not-allowed; }
+    .pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; background:rgba(245,184,46,.16); color:var(--gold); }
+    .turn-banner { padding:12px; border-radius:12px; font-weight:800; text-align:center; font-size:17px; }
+    .turn-yes { background:rgba(34,197,94,.2); border:2px solid var(--ok); color:#bbf7d0; }
+    .turn-no { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.15); color:var(--muted); }
+    .feed-item { padding:8px 10px; border-radius:8px; background:rgba(0,0,0,.22); font-size:13px; margin-top:6px; }
+    .scores { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+    .score-box { background:rgba(0,0,0,.22); padding:8px 10px; border-radius:10px; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <strong>📱 Player Controller</strong>
+        <span class="pill" id="mode-badge">Mode: Teams</span>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <input id="room-code" placeholder="Room Code (e.g. ABCD)" maxlength="8" />
+        <input id="player-name" placeholder="Your Name" maxlength="24" />
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <select id="team-select">
+          <option value="0">Team A</option>
+          <option value="1">Team B</option>
+          <option value="2">Team C</option>
+          <option value="3">Team D</option>
+        </select>
+        <button id="join-btn" onclick="joinRoom()">Join Game</button>
+      </div>
+      <div id="status-msg" style="margin-top:8px; font-size:13px; color:var(--muted);">Enter your room code from the TV/host screen.</div>
+    </div>
+
+    <div id="turn-banner" class="turn-banner turn-no">Waiting to join…</div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <span>Game: <strong id="game-name">—</strong></span>
+        <span>Round Pot: <strong id="pot-val">$0</strong></span>
+        <span>Strikes: <strong id="strikes-val">0/3</strong></span>
+      </div>
+      <div class="row" style="margin-top:12px;">
+        <button id="buzz-btn" onclick="sendAction('buzz')" disabled style="flex:1;">🔔 Buzz In</button>
+        <button id="pass-btn" onclick="sendAction('pass')" disabled>Pass Turn</button>
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <input id="answer-input" placeholder="Type Feud guess or WOF solve…" disabled />
+        <button id="submit-btn" onclick="sendAnswer()" disabled>Send</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>Leaderboard</strong>
+      <div id="leaderboard" class="scores"></div>
+    </div>
+
+    <div class="card">
+      <strong>Live Table Feed (Everyone Sees This)</strong>
+      <div id="feed"></div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    if (params.get('room')) document.getElementById('room-code').value = params.get('room').toUpperCase();
+    const playerId = localStorage.getItem('fgn_player_id') || ('p_' + Math.random().toString(36).slice(2, 8));
+    localStorage.setItem('fgn_player_id', playerId);
+
+    let latestState = {
+      playMode: 'teams', game: 'feud', activeEntrantId: 'team:0',
+      activeEntrantLabel: 'Team A — Player 1', roundPot: 0, strikes: 0, leaderboard: [], feed: []
+    };
+
+    function joinRoom() {
+      const code = document.getElementById('room-code').value.trim().toUpperCase();
+      const name = document.getElementById('player-name').value.trim() || 'Guest';
+      const teamIdx = Number(document.getElementById('team-select').value || 0);
+      if (!code) return alert('Enter a room code first.');
+      localStorage.setItem('fgn_player_name', name);
+      localStorage.setItem('fgn_player_team', String(teamIdx));
+      document.getElementById('status-msg').textContent = `Joined room ${code} as ${name} (Team ${String.fromCharCode(65 + teamIdx)}).`;
+      window.dispatchEvent(new CustomEvent('fgn:player-join', { detail: { code, playerId, name, teamIdx } }));
+      renderPlayerState(latestState);
+    }
+
+    function sendAction(type) {
+      const detail = { playerId, name: localStorage.getItem('fgn_player_name') || 'Guest', type };
+      window.dispatchEvent(new CustomEvent('fgn:player-action', { detail }));
+      document.getElementById('status-msg').textContent = `Sent ${type.toUpperCase()} to host.`;
+    }
+
+    function sendAnswer() {
+      const inp = document.getElementById('answer-input');
+      const text = inp.value.trim();
+      if (!text) return;
+      const detail = { playerId, name: localStorage.getItem('fgn_player_name') || 'Guest', type: 'answer', text };
+      window.dispatchEvent(new CustomEvent('fgn:player-action', { detail }));
+      inp.value = '';
+      document.getElementById('status-msg').textContent = `Sent answer: "${text}"`;
+    }
+
+    function renderPlayerState(s) {
+      latestState = s || latestState;
+      const myTeam = Number(localStorage.getItem('fgn_player_team') || 0);
+      const myId = latestState.playMode === 'solo' ? playerId : `team:${myTeam}`;
+      const isMyTurn = latestState.activeEntrantId === myId || latestState.game === 'trivia';
+
+      document.getElementById('mode-badge').textContent = `Mode: ${latestState.playMode === 'solo' ? 'Individuals' : 'Teams'}`;
+      document.getElementById('game-name').textContent = (latestState.game || 'game').toUpperCase();
+      document.getElementById('pot-val').textContent = `$${Number(latestState.roundPot || 0).toLocaleString()}`;
+      document.getElementById('strikes-val').textContent = `${latestState.strikes || 0}/3`;
+
+      const banner = document.getElementById('turn-banner');
+      if (isMyTurn) {
+        banner.className = 'turn-banner turn-yes';
+        banner.textContent = latestState.game === 'trivia' ? '⚡ SPEED ROUND — Everyone Can Answer!' : '🎯 IT IS YOUR TURN!';
+      } else {
+        banner.className = 'turn-banner turn-no';
+        banner.textContent = `Watching: ${latestState.activeEntrantLabel || 'Another player'}`;
+      }
+
+      document.getElementById('buzz-btn').disabled = !isMyTurn;
+      document.getElementById('pass-btn').disabled = !isMyTurn;
+      document.getElementById('answer-input').disabled = !isMyTurn;
+      document.getElementById('submit-btn').disabled = !isMyTurn;
+
+      const lb = document.getElementById('leaderboard');
+      lb.innerHTML = (latestState.leaderboard || []).slice(0, 8).map((row, idx) =>
+        `<div class="score-box">#${idx + 1} <strong>${row.name}</strong><br>${Number(row.score || 0).toLocaleString()} pts</div>`
+      ).join('') || '<div class="score-box">Waiting for host scores…</div>';
+
+      const feed = document.getElementById('feed');
+      feed.innerHTML = (latestState.feed || []).slice(0, 6).map(item =>
+        `<div class="feed-item"><strong>${item.time || ''}</strong> ${item.text}</div>`
+      ).join('') || '<div class="feed-item">No moves yet.</div>';
+    }
+
+    window.fgnRenderPlayerState = renderPlayerState;
+    renderPlayerState(latestState);
+  </script>
+</body>
+</html>
