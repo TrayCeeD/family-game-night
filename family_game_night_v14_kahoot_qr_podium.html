@@ -1327,5 +1327,41 @@ renderKahootSelectors();
     return await window.fgnLockAndScore(questionId, finalAnswer, durationSec || 30);
   };
 </script>
+  <script type="module">
+  import { KahootHostSync } from "./kahoot-sync.js";
+
+  const roomCode = new URLSearchParams(location.search).get("room") || "SIMS26";
+  const hostSync = new KahootHostSync(undefined, roomCode);
+
+  window.fgnHostSync = hostSync;
+
+  window.fgnBroadcastTurnState = async (feedText = "") => {
+    const activeLabel = document.getElementById("active-turn-label")?.textContent?.trim() || "Team A — Player 1";
+    const modeText = document.getElementById("scoring-mode-pill")?.textContent?.toLowerCase() || "";
+    const playMode = modeText.includes("individual") ? "solo" : "teams";
+    const game = typeof gameKey === "function" ? gameKey() : "feud";
+    const potText = game === "wheel"
+      ? document.getElementById("wof-bank")?.textContent
+      : document.getElementById("feud-bank")?.textContent;
+    const roundPot = Number(String(potText || "0").replace(/[^0-9.-]/g, "")) || 0;
+    const strikes = document.querySelectorAll(".strike-slot.active").length;
+
+    await hostSync.publishTurnState({
+      playMode,
+      game,
+      activeEntrantId: playMode === "solo" ? activeLabel : "team:0",
+      activeEntrantLabel: activeLabel,
+      roundPot,
+      strikes
+    });
+
+    if (feedText) {
+      await hostSync.pushFeedEvent(feedText);
+    }
+  };
+
+  // Push initial turn state once the page loads
+  window.fgnBroadcastTurnState?.().catch(() => {});
+</script>
 </body>
 </html>
