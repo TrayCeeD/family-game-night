@@ -14,7 +14,7 @@ export const firebaseConfig = {
 
 export class KahootHostSync {
   constructor(config = firebaseConfig, roomCode = "SIMS26") {
-    this.room = roomCode.toUpperCase();
+    this.room = String(roomCode || "SIMS26").toUpperCase();
     const app = initializeApp(config);
     this.db = getDatabase(app);
     this.usedKey = `fgn_used_questions_${this.room}`;
@@ -26,76 +26,120 @@ export class KahootHostSync {
 
   markUsed(ids) {
     const used = this.getUsedIds();
-    ids.forEach((id) => used.add(id));
+    (ids || []).forEach((id) => used.add(id));
     localStorage.setItem(this.usedKey, JSON.stringify([...used]));
   }
 
-  // Builds a round deck of 20-25 unique questions (e.g. mode = "trivia" | "outsmarted")
   buildRoundDeck(allQuestions, roundSize = 25, category = "ALL") {
     const used = this.getUsedIds();
-    const pool = allQuestions.filter(
+    const pool = (allQuestions || []).filter(
       (q) => !used.has(q.id) && (category === "ALL" || q.category === category)
     );
     const shuffled = [...pool].sort(() => Math.random() - 0.5);
     return shuffled.slice(0, Math.min(roundSize, shuffled.length));
   }
 
-  async publishQuestion(question, durationSec = 30) {
-    this.markUsed([question.id]);
-    const startedAt = Date.now();
-    await set(ref(this.db, `rooms/${this.room}/state`), {
-      questionId: question.id,
-      prompt: question.prompt,
-      correctAnswer: question.answer,
-      mode: question.mode || "trivia",
-      category: question.category || "General",
-      startedAt,
-      endsAt: startedAt + durationSec * 1000,
-      accepting: true
+  async publishQuestion(questionPayload = {}) {
+    await set(ref(this.db, `rooms/${this.room}/question`), {
+      ...questionPayload,
+      updatedAt: Date.now()
     });
   }
 
-  async lockAndScore(questionId, correctAnswer, basePoints = 250, maxSpeedBonus = 150, durationSec = 30) {
-    await update(ref(this.db, `rooms/${this.room}/state`), { accepting: false });
+  async publishTurnState(turnState = {}) {
+    await set(ref(this.db, `rooms/${this.room}/turnState`), {
+      playMode: turnState.playMode || "teams",
+      game: turnState.game || "feud",
+      activeEntrantId: turnState.activeEntrantId || "team:0",
+      activeEntrantLabel: turnState.activeEntrantLabel || "Team A — Player 1",
+      roundPot: Number(turnState.roundPot) || 0,
+      strikes: Number(turnState.strikes) || 0,
+      updatedAt: Date.now()
+    });
+  }
 
-    const [stateSnap, playersSnap, answersSnap] = await Promise.all([
-      get(ref(this.db, `rooms/${this.room}/state`)),
-      get(ref(this.db, `rooms/${this.room}/players`)),
-      get(ref(this.db, `rooms/${this.room}/answers/${questionId}`))
-    ]);
-
-    const state = stateSnap.val() || {};
-    const players = playersSnap.val() || {};
-    const answers = answersSnap.val() || {};
-    const teamTotals = {};
-
-    for (const [pid, player] of Object.entries(players)) {
-      const sub = answers[pid];
-      let earned = 0;
-      if (sub && sub.answer === correctAnswer) {
-        const elapsedSec = Math.max(0, (sub.submittedAt - (state.startedAt || 0)) / 1000);
-        const ratio = Math.max(0, 1 - elapsedSec / durationSec);
-        earned = Math.round(basePoints + maxSpeedBonus * ratio);
-      }
-      const nextScore = (player.score || 0) + earned;
-      await update(ref(this.db, `rooms/${this.room}/players/${pid}`), { score: nextScore, lastEarned: earned });
-
-      const team = player.team || "Team A";
-      teamTotals[team] = (teamTotals[team] || 0) + nextScore;
-    }
-
-    await set(ref(this.db, `rooms/${this.room}/teamScores`), teamTotals);
-    return { players, teamTotals };
+  async pushFeedEvent(text, time = "") {
+    if (!text) return;
+    const feedRef = ref(this.db, `rooms/${this.room}/feed`);
+    const snap = await get(feedRef);
+    const current = Array.isArray(snap.val()) ? snap.val() : [];
+    const stamp = time || new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    const next = [{ time: stamp, text: String(text) }, ...current].slice(0, 12);
+    await set(feedRef, next);
   }
 
   watchLeaderboard(callback) {
-    return onValue(ref(this.db, `rooms/${this.room}`), (snap) => {
+    const playersRef = ref(this.db, `rooms/${this.room}/players`);
+    return onValue(playersRef, (snap) => {
+      const raw = snap.val() || {};
+      const list = Object.entries(raw)
+        .map(([id, p], idx) => ({
+          id,
+          name: p?.name || p?.nickname || `Player ${idx + 1}`,
+          score: Number(p?.score) || 0,
+          correct: Number(p?.correct) || 0,
+          teamIdx: Number(p?.teamIdx) || 0
+        }))
+        .sort((a, b) => b.score - a.score || b.correct - a.correct);
+      callback(list);
+    });
+  }
+
+  watchRoomSync(callback) {
+    const roomRef = ref(this.db, `rooms/${this.room}`);
+    return onValue(roomRef, (snap) => {
       const data = snap.val() || {};
+      const rawPlayers = data.players ? Object.entries(data.players) : [];
+      const leaderboard = rawPlayers
+        .map(([id, p], idx) => ({
+          id,
+          name: p?.name || p?.nickname || `Player ${idx + 1}`,
+          score: Number(p?.score) || 0,
+          correct: Number(p?.correct) || 0,
+          teamIdx: Number(p?.teamIdx) || 0
+        }))
+        .sort((a, b) => b.score - a.score || b.correct - a.correct);
+
       callback({
-        players: Object.values(data.players || {}).sort((a, b) => (b.score || 0) - (a.score || 0)),
-        teamScores: data.teamScores || {},
-        answerCount: Object.keys((data.answers && data.answers[data.state?.questionId]) || {}).length
+        question: data.question || null,
+        turnState: data.turnState || null,
+        feed: Array.isArray(data.feed) ? data.feed : [],
+        leaderboard,
+        submissions: data.submissions || {}
       });
     });
+  }
+
+  async registerPlayer({ playerId, name, teamIdx = 0 }) {
+    if (!playerId) return;
+    await update(ref(this.db, `rooms/${this.room}/players/${playerId}`), {
+      name: String(name || "Guest").trim().slice(0, 24),
+      teamIdx: Number(teamIdx) || 0,
+      joinedAt: Date.now()
+    });
+  }
+
+  async submitPlayerAction(action = {}) {
+    const snap = await get(ref(this.db, `rooms/${this.room}/turnState`));
+    const turnState = snap.val() || {};
+    const isTrivia = turnState.game === "trivia";
+    const myEntrantId = turnState.playMode === "solo"
+      ? action.playerId
+      : `team:${Number(action.teamIdx) || 0}`;
+
+    if (!isTrivia && turnState.activeEntrantId && turnState.activeEntrantId !== myEntrantId) {
+      return { ok: false, reason: "Not your turn" };
+    }
+
+    const safeId = String(action.playerId || "guest").replace(/[^a-zA-Z0-9_-]/g, "");
+    const subRef = ref(this.db, `rooms/${this.room}/submissions/${Date.now()}_${safeId}`);
+    await set(subRef, {
+      playerId: action.playerId || "guest",
+      name: String(action.name || "Guest").slice(0, 24),
+      type: action.type || "answer",
+      text: String(action.text || "").slice(0, 120),
+      createdAt: Date.now()
+    });
+    return { ok: true };
   }
 }
