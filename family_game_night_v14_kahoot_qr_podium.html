@@ -103,9 +103,9 @@
   .c-pop { background:#ea580c; }
   .c-world { background:#0d9488; }
 
-  .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,0.82); display:none; align-items:center; justify-content:center; z-index:600; padding:16px; }
-  .modal-bg.open { display:flex; }
-  .modal { background:#0f2242; border:3px solid var(--gold); border-radius:16px; max-width:1020px; width:100%; max-height:90vh; overflow-y:auto; padding:22px; }
+  .modal-bg, .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.82); display:none; align-items:center; justify-content:center; z-index:600; padding:16px; }
+  .modal-bg.open, .modal-backdrop.open { display:flex; }
+  .modal, .modal-card { background:#0f2242; border:3px solid var(--gold); border-radius:16px; max-width:1020px; width:100%; max-height:90vh; overflow-y:auto; padding:22px; }
   .rules-step { background:#142d57; border-left:4px solid var(--gold); border-radius:8px; padding:11px 14px; margin-bottom:10px; }
   .rules-step h4 { color:var(--gold-hi); margin-bottom:4px; }
   .roster-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:12px; margin-top:12px; }
@@ -117,17 +117,16 @@
   #strike-overlay.show { display:flex; }
   .big-x { font-size:13rem; font-weight:900; color:#ff2e2e; }
 
-    .qr-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:10px; }
-    .qr-card { background:rgba(7,15,32,0.85); border:1px solid rgba(251,191,36,0.45); border-radius:10px; padding:10px; text-align:center; }
-    .qr-card canvas { background:#fff; border-radius:6px; padding:4px; margin:6px auto; display:block; }
-    .kahoot-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px; padding:10px; border-radius:10px; background:rgba(7,15,32,0.68); border:1px solid rgba(255,255,255,0.14); }
-    .podium-wrap { display:flex; gap:10px; justify-content:center; align-items:flex-end; margin:14px 0; flex-wrap:wrap; }
-    .podium-slot { background:rgba(15,34,72,0.92); border:2px solid var(--gold); border-radius:12px; padding:12px; min-width:150px; text-align:center; }
-    .podium-1 { order:2; border-color:#fde047; padding-top:20px; }
-    .podium-2 { order:1; border-color:#cbd5e1; }
-    .podium-3 { order:3; border-color:#d97706; }
-
-  </style>
+  .qr-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:10px; }
+  .qr-card { background:rgba(7,15,32,0.85); border:1px solid rgba(251,191,36,0.45); border-radius:10px; padding:10px; text-align:center; }
+  .qr-card canvas { background:#fff; border-radius:6px; padding:4px; margin:6px auto; display:block; }
+  .kahoot-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px; padding:10px; border-radius:10px; background:rgba(7,15,32,0.68); border:1px solid rgba(255,255,255,0.14); }
+  .podium-wrap { display:flex; gap:10px; justify-content:center; align-items:flex-end; margin:14px 0; flex-wrap:wrap; }
+  .podium-slot { background:rgba(15,34,72,0.92); border:2px solid var(--gold); border-radius:12px; padding:12px; min-width:150px; text-align:center; }
+  .podium-1 { order:2; border-color:#fde047; padding-top:20px; }
+  .podium-2 { order:1; border-color:#cbd5e1; }
+  .podium-3 { order:3; border-color:#d97706; }
+</style>
 </head>
 <body>
 
@@ -203,14 +202,14 @@
 
   <section id="home-screen" class="screen active">
     <div class="hero">
-      <h2>Ultimate Family Game Night Bundle v8</h2>
-      <p style="color:var(--muted);">Animated Wheel • Automatic Lineup Turns • Kid-Friendly Rules • Zero-Overlap Decks</p>
+      <h2>Ultimate Family Game Night Bundle v14</h2>
+      <p style="color:var(--muted);">Animated Wheel • Automatic Lineup Turns • Kahoot QR &amp; Podium • Zero-Overlap Decks</p>
     </div>
     <div class="bundle-grid">
       <div class="bundle-card" onclick="showScreen('feud')"><div class="icon">🎯</div><h3>Family Feud</h3><p>Auto-advancing turns, 3 strikes switches teams, pot syncs to active team, auto-next round.</p><button class="btn" style="margin-top:10px;" onclick="event.stopPropagation();openRules('feud')">📖 Kid-Friendly Rules</button></div>
       <div class="bundle-card" onclick="showScreen('fast')"><div class="icon">⏱️</div><h3>Fast Money</h3><p>Real everyday prompts (no filler!), custom timer &amp; quick point awards.</p><button class="btn" style="margin-top:10px;" onclick="event.stopPropagation();openRules('fast')">📖 Kid-Friendly Rules</button></div>
-      <div class="bundle-card" onclick="showScreen('wheel')"><div class="icon">🎡</div><h3>Wheel of Fortune</h3><p>Spinning wheel with Bankrupt, Free Spin, Lose a Turn &amp; $500–$2,500 wedges.</p><button class="btn" style="margin-top:10px;" onclick="event.stopPropagation();openRules('wheel')">📖 Kid-Friendly Rules</button></div>
-      <div class="bundle-card" onclick="showScreen('trivia')"><div class="icon">💡</div><h3>Ultimate Trivia</h3><p>No-repeat shuffled deck with 48 unique trivia questions.</p><button class="btn" style="margin-top:10px;" onclick="event.stopPropagation();openRules('trivia')">📖 Kid-Friendly Rules</button></div>
+      <div class="bundle-card" onclick="showScreen('wheel')"><div class="icon">🎡</div><h3>Wheel of Fortune</h3><p>Spinning wheel with Bankrupt, Free Spin, Lose a Turn &amp; $500–$5,000 wedges.</p><button class="btn" style="margin-top:10px;" onclick="event.stopPropagation();openRules('wheel')">📖 Kid-Friendly Rules</button></div>
+      <div class="bundle-card" onclick="showScreen('trivia')"><div class="icon">💡</div><h3>Ultimate Trivia</h3><p>No-repeat shuffled deck with 300 trivia questions &amp; Kahoot QR/Podium support.</p><button class="btn" style="margin-top:10px;" onclick="event.stopPropagation();openRules('trivia')">📖 Kid-Friendly Rules</button></div>
       <div class="bundle-card" onclick="showScreen('clue')"><div class="icon">🕵️</div><h3>Clue Manor (8–10P)</h3><p>Modern + classic detective board with portraits, magnifying-glass dice, 10 suspects, weapons &amp; rooms.</p><button class="btn" style="margin-top:10px;" onclick="event.stopPropagation();openRules('clue')">📖 Kid-Friendly Rules</button></div>
       <div class="bundle-card" onclick="showScreen('outsmarted')"><div class="icon">🧠</div><h3>Outsmarted!</h3><p>Expanded no-repeat age-bracket pools across all 6 categories &amp; IQ rings.</p><button class="btn" style="margin-top:10px;" onclick="event.stopPropagation();openRules('outsmarted')">📖 Kid-Friendly Rules</button></div>
     </div>
@@ -340,7 +339,9 @@
     <div class="game-bar">
       <button class="btn" onclick="showScreen('home')">&larr; Lobby</button>
       <div class="game-title">Ultimate Trivia</div>
-      <div style="display:flex; gap:8px;">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" onclick="openKahootQrModal('trivia')">📱 QR Codes</button>
+        <button class="btn btn-gold" onclick="openPodiumModal('trivia')">🏆 Podium</button>
         <button class="btn" onclick="openRules('trivia')">📖 How to Play</button>
         <button class="btn btn-purple" onclick="drawRandomTrivia()">🎲 Random (No Repeat)</button>
       </div>
@@ -368,6 +369,14 @@
           <span class="pill" id="trivia-progress">Q 1 / 300</span>
           <button class="btn" onclick="reshuffleTriviaDeck()">🔀 Reshuffle</button>
         </div>
+        <span class="pill" id="trivia-leader-pill">Leader: —</span>
+      </div>
+      <div class="kahoot-bar">
+        <label style="font-weight:700;">Kahoot Player:</label>
+        <select id="trivia-player-sel"></select>
+        <button class="btn btn-green" onclick="awardKahootRightAnswer('trivia-player-sel', 250)">+Right Answer (Speed Bonus)</button>
+        <button class="btn btn-purple" onclick="window.fgnPublishTriviaDOM?.(timers.trivia.preset)">📡 Push to Phones</button>
+        <button class="btn btn-gold" onclick="window.fgnScoreTriviaDOM?.()">🔒 Lock &amp; Score Live</button>
       </div>
       <div class="trivia-q" id="trivia-q"></div>
       <div class="trivia-opts" id="trivia-opts"></div>
@@ -376,7 +385,7 @@
     </div>
   </section>
 
-  <!-- CLUE MANOR (TEAM CLUE + HOST CONSOLE MODE) -->
+  <!-- CLUE MANOR -->
   <section id="clue-screen" class="screen">
     <div class="game-bar">
       <button class="btn" onclick="showScreen('home')">&larr; Lobby</button>
@@ -450,6 +459,8 @@
       <button class="btn" onclick="showScreen('home')">&larr; Lobby</button>
       <div class="game-title">Outsmarted!</div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" onclick="openKahootQrModal('outsmarted')">📱 QR Codes</button>
+        <button class="btn btn-gold" onclick="openPodiumModal('outsmarted')">🏆 Podium</button>
         <button class="btn" onclick="openRules('outsmarted')">📖 How to Play</button>
         <button class="btn btn-gold" onclick="spinOutsmartedCategory()">🎡 Spin Category</button>
         <button class="btn" id="os-mode-btn" onclick="toggleOutsmartedGoal()">Goal: 6 Rings</button>
@@ -474,7 +485,15 @@
             <option value="adults">Adults</option>
           </select>
         </div>
-        <button class="btn btn-purple" onclick="drawOutsmartedQuestion()">🎲 New Question (No Repeat)</button>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="pill" id="osm-leader-pill">Leader: —</span>
+          <button class="btn btn-purple" onclick="drawOutsmartedQuestion()">🎲 New Question (No Repeat)</button>
+        </div>
+      </div>
+      <div class="kahoot-bar">
+        <label style="font-weight:700;">Player:</label>
+        <select id="osm-player-sel"></select>
+        <button class="btn btn-green" onclick="awardKahootRightAnswer('osm-player-sel', 150)">+Right Answer (Speed Bonus)</button>
       </div>
       <div class="trivia-q" id="os-q"></div>
       <div class="trivia-opts" id="os-opts"></div>
@@ -498,7 +517,7 @@ const TOPICS = ["Christmas", "Family laughs", "Around the house", "Road trips", 
 const FEUD_ROUNDS = [{"topic": "Christmas", "q": "Name something people hang up for Christmas decorations.", "a": [["Lights", 36], ["Stockings", 24], ["Wreaths", 16], ["Ornaments", 12], ["Tinsel / Garland", 7], ["Signs", 5]]}, {"topic": "Family laughs", "q": "Name something that instantly makes the whole family burst out laughing.", "a": [["Dad Jokes", 34], ["Inside Jokes", 24], ["Someone Falling", 16], ["Kids Saying Wild Things", 12], ["Snorting Laughs", 8], ["Old Photos", 6]]}, {"topic": "Around the house", "q": "Name something you lose around the house all the time.", "a": [["TV Remote", 34], ["Keys", 26], ["Phone", 16], ["Glasses", 10], ["Socks", 8], ["Scissors", 6]]}, {"topic": "Road trips", "q": "Name something you always pack for a road trip.", "a": [["Snacks", 32], ["Phone Charger", 24], ["Clothes", 16], ["Water Bottles", 11], ["Sunglasses", 9], ["Pillow / Blanket", 8]]}, {"topic": "Game night", "q": "Name a popular board game for family game night.", "a": [["Monopoly", 36], ["UNO", 24], ["Scrabble", 14], ["Clue", 10], ["Sorry!", 9], ["Connect 4", 7]]}, {"topic": "Food & cookouts", "q": "Name a food people love to eat on Friday nights.", "a": [["Pizza", 40], ["Tacos", 18], ["Burgers / Fries", 14], ["Chinese Takeout", 12], ["Wings", 9], ["Pasta", 7]]}, {"topic": "Kids & school", "q": "Name something kids always forget to bring to school.", "a": [["Homework", 34], ["Lunch / Money", 22], ["Permission Slip", 18], ["Gym Shoes", 12], ["Jacket", 8], ["Charger", 6]]}, {"topic": "Faith & fellowship", "q": "Name something you find at a church potluck or fellowship dinner.", "a": [["Fried Chicken", 32], ["Macaroni & Cheese", 24], ["Casseroles", 18], ["Banana Pudding / Cake", 14], ["Sweet Tea", 12]]}, {"topic": "Phones & technology", "q": "Name a place where people always check their phone.", "a": [["In Bed", 32], ["Bathroom", 26], ["Waiting Room", 18], ["Dinner Table", 11], ["Elevator", 7], ["Red Light", 6]]}, {"topic": "Everyday surprises", "q": "Name a pleasant surprise to find in your mailbox.", "a": [["Gift Card / Check", 34], ["Birthday Card", 26], ["Package You Forgot About", 22], ["Coupon", 10], ["Love Note", 8]]}, {"topic": "New Year's", "q": "Name a popular New Year's resolution.", "a": [["Lose Weight / Exercise", 40], ["Save Money", 24], ["Eat Healthier", 16], ["Travel More", 10], ["Learn a Skill", 10]]}, {"topic": "Vehicles", "q": "Name a dashboard light that makes drivers nervous.", "a": [["Check Engine", 52], ["Low Fuel", 20], ["Tire Pressure", 14], ["Battery", 8], ["Oil", 6]]}, {"topic": "Everyday life", "q": "Name something that makes a great weekend morning.", "a": [["Sleeping In", 36], ["Coffee / Tea", 22], ["Pancakes / Brunch", 16], ["Sunny Weather", 10], ["No Alarm", 9], ["Quiet House", 7]]}, {"topic": "Work & coworkers", "q": "Name something that disappears from the office breakroom fridge.", "a": [["Lunch / Leftovers", 42], ["Milk / Creamer", 22], ["Soda", 14], ["Condiments", 12], ["Tupperware", 10]]}, {"topic": "Shopping", "q": "Name a sign of a great shopping deal.", "a": [["Clearance Tag", 30], ["Buy One Get One", 28], ["Free Shipping", 20], ["Coupon Stack", 12], ["Flash Sale", 10]]}, {"topic": "Pets & animals", "q": "Name a word that makes a dog lose its mind.", "a": [["Walk", 34], ["Treat", 28], ["Outside", 18], ["Park", 10], ["Car", 6], ["Vet (Fear)", 4]]}, {"topic": "Sports & fans", "q": "Name something fans yell at the TV during a big game.", "a": [["'Bad Call!'", 36], ["'Shoot / Pass!'", 24], ["'Wake Up!'", 16], ["'Defense!'", 14], ["'Are You Kidding?!'", 10]]}, {"topic": "Celebrations", "q": "Name something you definitely need for a birthday party.", "a": [["Cake", 38], ["Balloons", 22], ["Candles", 16], ["Music", 10], ["Presents", 8], ["Friends & Family", 6]]}, {"topic": "Music & movies", "q": "Name a place where people love to sing out loud.", "a": [["Shower", 40], ["Car", 32], ["Karaoke Bar", 16], ["Concert", 8], ["Kitchen", 4]]}, {"topic": "Back in the day", "q": "Name a classic item you had to rewind before returning.", "a": [["VHS Tape", 72], ["Cassette Tape", 28]]}, {"topic": "Date nights & marriage", "q": "Name a classic date night idea for married couples.", "a": [["Dinner & Movie", 38], ["Stargazing / Drive", 18], ["Cooking Together", 16], ["Concert / Comedy Show", 14], ["Bowling / Arcade", 8], ["Coffee Walk", 6]]}, {"topic": "Date nights & marriage", "q": "Name a secret to a happy long-term marriage.", "a": [["Communication", 36], ["Sense of Humor", 24], ["Patience", 16], ["Compromise", 12], ["Date Nights", 7], ["Forgiveness", 5]]}, {"topic": "World, states & cities", "q": "Name a U.S. state famous for beaches or sunshine.", "a": [["Florida", 40], ["California", 32], ["Hawaii", 18], ["Texas", 6], ["North Carolina", 4]]}, {"topic": "World, states & cities", "q": "Name a bucket-list city outside the United States.", "a": [["Paris", 34], ["Tokyo", 24], ["London", 18], ["Rome", 14], ["Sydney", 10]]}, {"topic": "Animals & nature", "q": "Name an animal you'd expect to see on an African safari.", "a": [["Lion", 38], ["Elephant", 28], ["Giraffe", 18], ["Zebra", 10], ["Hippo", 6]]}, {"topic": "Bible & faith", "q": "Name a famous Bible story everyone knows.", "a": [["Noah's Ark", 38], ["David & Goliath", 26], ["Daniel in the Lions' Den", 14], ["Jonah & the Whale", 12], ["Creation", 10]]}, {"topic": "Famous people & icons", "q": "Name a famous historical leader or icon.", "a": [["Martin Luther King Jr.", 34], ["Abraham Lincoln", 26], ["Nelson Mandela", 16], ["Rosa Parks", 14], ["Cleopatra", 10]]}, {"topic": "Noble professions", "q": "Name a noble profession that helps people every day.", "a": [["Nurse / Doctor", 38], ["Teacher", 26], ["Firefighter", 16], ["Police / EMT", 10], ["Social Worker", 10]]}, {"topic": "Culinary & beverages", "q": "Name a signature culinary ingredient in a home kitchen.", "a": [["Garlic", 30], ["Butter", 26], ["Salt & Pepper", 20], ["Olive Oil", 14], ["Fresh Herbs", 10]]}, {"topic": "Driving & traffic", "q": "Name something that makes drivers instantly groan in traffic.", "a": [["Construction Lane Closure", 38], ["Rubbernecking", 24], ["Red Light Streak", 16], ["Slow Left-Lane Driver", 14], ["Sudden Rain", 8]]}, {"topic": "Laundry & household", "q": "Name a laundry mistake almost everyone makes.", "a": [["Shrinking Clothes", 34], ["Mixing Reds & Whites", 26], ["Forgetting Pockets", 18], ["Over-Drying", 12], ["Leaving Wet Loads", 10]]}, {"topic": "Job seeking & careers", "q": "Name something people stress over before a job interview.", "a": [["What to Wear", 32], ["Tough Questions", 26], ["Commute / Timing", 18], ["Resume Details", 14], ["Salary Talk", 10]]}, {"topic": "Rodeos & cowboys", "q": "Name something you'd spot at a rodeo.", "a": [["Cowboy Hats", 34], ["Bull Riding", 26], ["Boots & Spurs", 18], ["Lasso / Roping", 14], ["Country Music", 8]]}, {"topic": "Marvel & Disney", "q": "Name an iconic Disney or Marvel hero.", "a": [["Spider-Man", 30], ["Mickey Mouse", 26], ["Iron Man", 18], ["Elsa", 14], ["Captain America", 12]]}, {"topic": "Sitcoms & TV", "q": "Name a classic family sitcom everyone remembers.", "a": [["The Cosby Show", 28], ["Friends", 24], ["Everybody Loves Raymond", 18], ["I Love Lucy", 16], ["Fresh Prince", 14]]}, {"topic": "Dances & music", "q": "Name a crowd-pleasing party or wedding dance.", "a": [["Electric Slide", 36], ["Cha-Cha Slide", 28], ["Cupid Shuffle", 18], ["Macarena", 10], ["Line Dance", 8]]}, {"topic": "Clothing, grooming & brands", "q": "Name a clothing, shoe, or lifestyle brand people recognize instantly.", "a": [["Nike", 36], ["Levi's", 18], ["Adidas", 16], ["Ralph Lauren", 12], ["Gucci", 10], ["Target / Old Navy", 8]]}, {"topic": "Carnivals & circus", "q": "Name a classic treat or attraction at a carnival or circus.", "a": [["Cotton Candy", 32], ["Ferris Wheel", 26], ["Funnel Cake", 20], ["Trapeze / Acrobats", 12], ["Ring Toss", 10]]}, {"topic": "Earth & planets", "q": "Name a planet in our solar system besides Earth.", "a": [["Mars", 32], ["Saturn", 24], ["Jupiter", 22], ["Venus", 12], ["Neptune", 10]]}];
 const FAST_MONEY = ["Name a romantic date night activity.", "Name a U.S. state with a coastline.", "Name a book of the Bible.", "Name a famous chef or beverage.", "Name a driving pet peeve.", "Name something in a laundry room.", "Name a job interview tip.", "Name a cowboy staple.", "Name a Disney classic.", "Name a sitcom catchphrase.", "Name a line dance.", "Name a carnival ride.", "Name something people always check before leaving the house.", "Name a holiday dish everyone fights over for leftovers.", "Name a sound that wakes people up in the morning.", "Name a store where people say 'I only came in for one thing.'", "Name a movie genre people watch on a rainy Sunday.", "Name something you always find in a junk drawer.", "Name a sport played with a ball that isn't round.", "Name a reason someone is late to work.", "Name a topping people put on baked potatoes.", "Name a place where people whisper.", "Name a gift nobody ever wants to regift.", "Name something people forget to turn off.", "Name a classic board game piece.", "Name a beverage served hot.", "Name a reason a road trip gets delayed.", "Name a chore kids try to avoid.", "Name a famous pair in history or fiction.", "Name something people keep in their car glovebox.", "Name a season people love for camping.", "Name a reason people check the weather app."];
 const WOF_ALL = [{"c": "PHRASE", "d": "Easy", "t": "BETTER LATE THAN NEVER"}, {"c": "PHRASE", "d": "Medium", "t": "A BLESSING IN DISGUISE"}, {"c": "PHRASE", "d": "Bonus", "t": "THE BEST THINGS IN LIFE ARE FREE"}, {"c": "PHRASE", "d": "Hard", "t": "DON'T COUNT YOUR CHICKENS BEFORE THEY HATCH"}, {"c": "BEFORE & AFTER", "d": "Medium", "t": "WHEEL OF FORTUNE COOKIE"}, {"c": "BEFORE & AFTER", "d": "Bonus", "t": "SUNDAY MORNING QUARTERBACK"}, {"c": "BEFORE & AFTER", "d": "Hard", "t": "FAMILY GAME NIGHT LIGHTS"}, {"c": "SONG LYRICS", "d": "Easy", "t": "HAPPY BIRTHDAY TO YOU"}, {"c": "SONG LYRICS", "d": "Medium", "t": "AMAZING GRACE HOW SWEET THE SOUND"}, {"c": "SONG LYRICS", "d": "Bonus", "t": "WE ARE THE CHAMPIONS MY FRIENDS"}, {"c": "FOOD & DRINK", "d": "Easy", "t": "PEANUT BUTTER AND JELLY"}, {"c": "FOOD & DRINK", "d": "Medium", "t": "HOMEMADE MACARONI AND CHEESE"}, {"c": "FOOD & DRINK", "d": "Bonus", "t": "GARLIC BUTTER SHRIMP WITH LINGUINE"}, {"c": "FOOD & DRINK", "d": "Hard", "t": "STRAWBERRY SHORTCAKE PARFAIT"}, {"c": "TRAVEL & PLACES", "d": "Easy", "t": "GRAND CANYON NATIONAL PARK"}, {"c": "TRAVEL & PLACES", "d": "Medium", "t": "BLUE RIDGE MOUNTAIN OVERLOOK"}, {"c": "TRAVEL & PLACES", "d": "Bonus", "t": "STATUE OF LIBERTY IN NEW YORK HARBOR"}, {"c": "TRAVEL & PLACES", "d": "Hard", "t": "CROSSING THE GOLDEN GATE BRIDGE"}, {"c": "FAMILY & TRADITIONS", "d": "Easy", "t": "SUNDAY DINNER TOGETHER"}, {"c": "FAMILY & TRADITIONS", "d": "Medium", "t": "CHRISTMAS MORNING STOCKINGS"}, {"c": "FAMILY & TRADITIONS", "d": "Bonus", "t": "SUMMER BACKYARD COOKOUT MEMORIES"}, {"c": "FAMILY & TRADITIONS", "d": "Hard", "t": "PASSING DOWN FAMILY RECIPES"}, {"c": "MOVIES & TV", "d": "Easy", "t": "BACK TO THE FUTURE"}, {"c": "MOVIES & TV", "d": "Medium", "t": "THE WIZARD OF OZ"}, {"c": "MOVIES & TV", "d": "Bonus", "t": "RAIDERS OF THE LOST ARK"}, {"c": "FAITH & INSPIRATION", "d": "Easy", "t": "WALK BY FAITH NOT SIGHT"}, {"c": "FAITH & INSPIRATION", "d": "Medium", "t": "COUNT YOUR MANY BLESSINGS"}, {"c": "FAITH & INSPIRATION", "d": "Bonus", "t": "LOVE THY NEIGHBOR AS THYSELF"}, {"c": "SCIENCE & SPACE", "d": "Medium", "t": "MILKY WAY GALAXY"}, {"c": "SCIENCE & SPACE", "d": "Bonus", "t": "INTERNATIONAL SPACE STATION"}, {"c": "SCIENCE & SPACE", "d": "Hard", "t": "ONE SMALL STEP FOR MAN"}, {"c": "QUOTES & PROVERBS", "d": "Medium", "t": "ACTIONS SPEAK LOUDER THAN WORDS"}, {"c": "QUOTES & PROVERBS", "d": "Bonus", "t": "WHERE THERE IS A WILL THERE IS A WAY"}, {"c": "QUOTES & PROVERBS", "d": "Hard", "t": "A PICTURE IS WORTH A THOUSAND WORDS"}, {"c": "SPORTS & GAMES", "d": "Easy", "t": "SEVENTH INNING STRETCH"}, {"c": "SPORTS & GAMES", "d": "Medium", "t": "CHAMPIONSHIP GAME NIGHT"}, {"c": "SPORTS & GAMES", "d": "Bonus", "t": "PHOTO FINISH AT THE WIRE"}, {"c": "AROUND THE HOUSE", "d": "Easy", "t": "FRONT PORCH SWING"}, {"c": "AROUND THE HOUSE", "d": "Medium", "t": "SPRING CLEANING CHECKLIST"}, {"c": "AROUND THE HOUSE", "d": "Bonus", "t": "COZY LIVING ROOM FIREPLACE"}];
-const TRIVIA_BANK = [{"c": "Music & Lyrics", "q": "Which artist released the 1982 album 'Thriller'?", "o": ["Prince", "Michael Jackson", "Stevie Wonder", "Lionel Richie"], "a": 1}, {"c": "Music & Lyrics", "q": "What instrument does a cellist play with a bow?", "o": ["Violin", "Cello", "Harp", "Oboe"], "a": 1}, {"c": "Music & Lyrics", "q": "Which Motown group sang 'My Girl'?", "o": ["The Temptations", "The Four Tops", "The Miracles", "The Spinners"], "a": 0}, {"c": "Music & Lyrics", "q": "How many keys are on a standard grand piano?", "o": ["76", "88", "92", "66"], "a": 1}, {"c": "Music & Lyrics", "q": "Which Beatles album features four band members crossing Abbey Road?", "o": ["Let It Be", "Abbey Road", "Revolver", "Help!"], "a": 1}, {"c": "Music & Lyrics", "q": "What does 'forte' mean on sheet music?", "o": ["Softly", "Loudly", "Slowly", "Quickly"], "a": 1}, {"c": "Music & Lyrics", "q": "Which genre originated in Jamaica in the late 1960s?", "o": ["Salsa", "Reggae", "Bluegrass", "Bossa Nova"], "a": 1}, {"c": "Music & Lyrics", "q": "Who sang 'Respect' in 1967?", "o": ["Gladys Knight", "Aretha Franklin", "Diana Ross", "Etta James"], "a": 1}, {"c": "Music & Lyrics", "q": "How many strings does a standard electric guitar have?", "o": ["4", "5", "6", "8"], "a": 2}, {"c": "Music & Lyrics", "q": "Which brass instrument uses a slide instead of valves?", "o": ["Trumpet", "Trombone", "French Horn", "Tuba"], "a": 1}, {"c": "Music & Lyrics", "q": "What is the traditional name for a four-person vocal group?", "o": ["Trio", "Barbershop Quartet", "Octet", "Duet"], "a": 1}, {"c": "Music & Lyrics", "q": "Which composer wrote 'Ode to Joy' in his Ninth Symphony?", "o": ["Mozart", "Beethoven", "Bach", "Chopin"], "a": 1}, {"c": "Music & Lyrics", "q": "In gospel music, what is a 'vamp'?", "o": ["A repeated chord groove", "A drum solo", "A key change", "A choir robe"], "a": 0}, {"c": "Music & Lyrics", "q": "Which woodwind instrument has a double reed?", "o": ["Flute", "Oboe", "Clarinet", "Piccolo"], "a": 1}, {"c": "Music & Lyrics", "q": "What tempo marking means 'walking speed'?", "o": ["Allegro", "Andante", "Largo", "Presto"], "a": 1}, {"c": "Music & Lyrics", "q": "Which decade popularized disco music?", "o": ["1950s", "1970s", "1990s", "2010s"], "a": 1}, {"c": "Music & Lyrics", "q": "What is the lowest-pitched voice in a choir?", "o": ["Alto", "Bass", "Tenor", "Soprano"], "a": 1}, {"c": "Music & Lyrics", "q": "Which country is the birthplace of flamenco?", "o": ["Portugal", "Spain", "Argentina", "Mexico"], "a": 1}, {"c": "Music & Lyrics", "q": "What does a 'crescendo' tell musicians to do?", "o": ["Gradually get louder", "Stop playing", "Repeat the chorus", "Play staccato"], "a": 0}, {"c": "Music & Lyrics", "q": "Which percussion instrument is tuned to specific notes?", "o": ["Triangle", "Marimba", "Tambourine", "Cowbell"], "a": 1}, {"c": "Music & Lyrics", "q": "Which singer is nicknamed the 'Queen of Soul'?", "o": ["Whitney Houston", "Aretha Franklin", "Patti LaBelle", "Alicia Keys"], "a": 1}, {"c": "Music & Lyrics", "q": "What is a 'capo' used for on a guitar?", "o": ["Tuning by ear", "Raising pitch across frets", "Cleaning strings", "Holding picks"], "a": 1}, {"c": "Music & Lyrics", "q": "Which music award is symbolized by a golden gramophone?", "o": ["Emmy", "Grammy", "Tony", "Oscar"], "a": 1}, {"c": "Music & Lyrics", "q": "How many beats are in a standard waltz measure?", "o": ["2", "3", "4", "6"], "a": 1}, {"c": "Music & Lyrics", "q": "Which band recorded 'Bohemian Rhapsody'?", "o": ["Queen", "The Police", "Dire Straits", "Genesis"], "a": 0}, {"c": "Bible & Faith", "q": "How many days and nights did Noah's rain fall in Genesis?", "o": ["7", "30", "40", "100"], "a": 2}, {"c": "Bible & Faith", "q": "Who led the Israelites out of Egypt?", "o": ["Joshua", "Moses", "Aaron", "Caleb"], "a": 1}, {"c": "Bible & Faith", "q": "Which city's walls fell after Joshua's army marched around them?", "o": ["Nazareth", "Jericho", "Nineveh", "Samaria"], "a": 1}, {"c": "Bible & Faith", "q": "Who was swallowed by a great fish after fleeing from Nineveh?", "o": ["Jonah", "Elijah", "Job", "Amos"], "a": 0}, {"c": "Bible & Faith", "q": "Which apostle denied Jesus three times before the rooster crowed?", "o": ["John", "Thomas", "Peter", "Andrew"], "a": 2}, {"c": "Bible & Faith", "q": "Where was Daniel thrown for praying?", "o": ["Fiery furnace", "Lions' den", "Deep well", "Royal dungeon"], "a": 1}, {"c": "Bible & Faith", "q": "What did King Solomon ask God to grant him?", "o": ["Riches", "Wisdom", "Long life", "Victory"], "a": 1}, {"c": "Bible & Faith", "q": "Which river was Jesus baptized in?", "o": ["Nile", "Euphrates", "Jordan", "Tigris"], "a": 2}, {"c": "Bible & Faith", "q": "Who interpreted Pharaoh's dreams in Egypt?", "o": ["Jacob", "Joseph", "Benjamin", "Isaac"], "a": 1}, {"c": "Bible & Faith", "q": "What is the shortest verse in the English Bible?", "o": ["Rejoice always.", "Jesus wept.", "Pray continually.", "God is love."], "a": 1}, {"c": "Bible & Faith", "q": "Which queen visited King Solomon to test his wisdom?", "o": ["Queen of Sheba", "Esther", "Vashti", "Jezebel"], "a": 0}, {"c": "Bible & Faith", "q": "How many disciples did Jesus choose?", "o": ["10", "12", "14", "7"], "a": 1}, {"c": "Bible & Faith", "q": "What is the final book of the Bible?", "o": ["Jude", "Acts", "Revelation", "Malachi"], "a": 2}, {"c": "Bible & Faith", "q": "Which judge of Israel was known for his strength?", "o": ["Gideon", "Samson", "Ehud", "Samuel"], "a": 1}, {"c": "Bible & Faith", "q": "Who built the ark according to Genesis?", "o": ["Abraham", "Noah", "Isaac", "Lot"], "a": 1}, {"c": "Bible & Faith", "q": "Which book comes right after Genesis?", "o": ["Leviticus", "Exodus", "Numbers", "Deuteronomy"], "a": 1}, {"c": "Bible & Faith", "q": "What was Matthew's occupation before following Jesus?", "o": ["Carpenter", "Tax collector", "Fisherman", "Shepherd"], "a": 1}, {"c": "Bible & Faith", "q": "Who was Ruth's loyal mother-in-law?", "o": ["Naomi", "Miriam", "Deborah", "Sarah"], "a": 0}, {"c": "Bible & Faith", "q": "In which town was Jesus born?", "o": ["Nazareth", "Bethlehem", "Cana", "Capernaum"], "a": 1}, {"c": "Bible & Faith", "q": "How many plagues struck Egypt before the Exodus?", "o": ["7", "10", "12", "3"], "a": 1}, {"c": "Bible & Faith", "q": "Which prophet was fed by ravens?", "o": ["Elijah", "Isaiah", "Jeremiah", "Micah"], "a": 0}, {"c": "Bible & Faith", "q": "What fruit is mentioned in the parable of the sower's good soil?", "o": ["Crop / Harvest", "Olives", "Figs", "Dates"], "a": 0}, {"c": "Bible & Faith", "q": "Who wrote many of the Psalms?", "o": ["Solomon", "David", "Asaph", "Ezra"], "a": 1}, {"c": "Bible & Faith", "q": "Which disciple walked on water toward Jesus?", "o": ["Philip", "Peter", "James", "Bartholomew"], "a": 1}, {"c": "Bible & Faith", "q": "What is the first commandment about having other gods?", "o": ["Honor parents", "Have no other gods", "Keep Sabbath", "Do not steal"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'spill the tea' mean in everyday slang?", "o": ["Make hot drinks", "Share gossip", "Clean a mess", "Cancel plans"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'bite the bullet' mean?", "o": ["Eat quickly", "Face a tough task bravely", "Win an argument", "Leave early"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'no cap' mean?", "o": ["No hat allowed", "No lie / for real", "Too expensive", "Wait a minute"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'under the weather' mean?", "o": ["Standing outside", "Feeling slightly sick", "In a bad mood", "Caught in rain"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'break a leg' mean to a performer?", "o": ["Take a break", "Good luck", "Sit down", "Sing louder"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'ghosting' someone mean?", "o": ["Halloween pranks", "Suddenly cutting off contact", "Telling ghost stories", "Moving away"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'hit the nail on the head' mean?", "o": ["Make a mistake", "Get it exactly right", "Work overtime", "Build furniture"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'lowkey' usually describe?", "o": ["Loudly bragging", "Quietly or subtly", "Very angry", "Totally broke"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'cost an arm and a leg' mean?", "o": ["Risky surgery", "Very expensive", "Quick workout", "Bad balance"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'bet' mean as a quick slang reply?", "o": ["I doubt it", "Agreed / sure", "Not today", "Ask later"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'on thin ice' mean?", "o": ["Skating safely", "In a risky situation", "Feeling cold", "Winning easily"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'vibing' mean?", "o": ["Relaxing / matching mood", "Running fast", "Arguing loudly", "Packing bags"], "a": 0}, {"c": "Slang & Sayings", "q": "What does 'once in a blue moon' mean?", "o": ["Every Tuesday", "Very rarely", "At midnight", "Every winter"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'sus' shorten?", "o": ["Suspend", "Suspicious", "Sustain", "Suspects"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'burn the midnight oil' mean?", "o": ["Stay up late working", "Light candles", "Waste fuel", "Cook dinner"], "a": 0}, {"c": "Slang & Sayings", "q": "What does 'flex' mean in casual slang?", "o": ["Stretch muscles", "Show off", "Borrow money", "Apologize"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'ball is in your court' mean?", "o": ["Game is tied", "It is your turn to decide", "Ref blew whistle", "Time is up"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'R.I.P.' literally stand for in Latin?", "o": ["Rest in peace", "Read in public", "Run in place", "Rise in power"], "a": 0}, {"c": "Slang & Sayings", "q": "What does 'spill the beans' mean?", "o": ["Drop dinner", "Reveal a secret", "Buy groceries", "Start late"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'betting on the wrong horse' mean?", "o": ["Backing the losing side", "Riding backwards", "Skipping a race", "Overpaying"], "a": 0}, {"c": "Slang & Sayings", "q": "What does 'clutch' mean when someone delivers?", "o": ["Fails badly", "Comes through under pressure", "Sleeps in", "Leaves early"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'cut corners' mean?", "o": ["Drive fast", "Take shortcuts to save time/money", "Decorate walls", "Fold paper"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'stand by me' mean in idioms?", "o": ["Stay loyal and supportive", "Wait in line", "Step aside", "Keep quiet"], "a": 0}, {"c": "Slang & Sayings", "q": "What does 'salt of the earth' describe?", "o": ["Honest, dependable people", "Ocean water", "Cooking spices", "Desert soil"], "a": 0}, {"c": "Slang & Sayings", "q": "What does 'say less' mean?", "o": ["Talk louder", "I already understand", "Repeat that", "Write more"], "a": 1}, {"c": "Lifestyle & Home", "q": "What does 'hygge' celebrate?", "o": ["Cozy comfort and warmth", "Fast travel", "Strict dieting", "Loud parties"], "a": 0}, {"c": "Lifestyle & Home", "q": "Which room usually has a backsplash?", "o": ["Garage", "Kitchen", "Attic", "Coat closet"], "a": 1}, {"c": "Lifestyle & Home", "q": "What is the purpose of a dimmer switch?", "o": ["Change Wi-Fi", "Adjust light brightness", "Lock doors", "Cool air"], "a": 1}, {"c": "Lifestyle & Home", "q": "Which fabric is naturally breathable and comes from flax?", "o": ["Polyester", "Linen", "Nylon", "Acrylic"], "a": 1}, {"c": "Lifestyle & Home", "q": "What does 'decluttering' focus on?", "o": ["Buying more decor", "Removing excess items", "Painting ceilings", "Mowing lawns"], "a": 1}, {"c": "Lifestyle & Home", "q": "What is a 'duvet'?", "o": ["A window blind", "A soft quilt insert in a cover", "A doormat", "A spice rack"], "a": 1}, {"c": "Lifestyle & Home", "q": "Which household item removes lint from sweaters?", "o": ["Squeegee", "Lint roller", "Plunger", "Trowel"], "a": 1}, {"c": "Lifestyle & Home", "q": "What is 'meal prep'?", "o": ["Ordering takeout", "Planning & cooking meals ahead", "Washing dishes", "Setting the table"], "a": 1}, {"c": "Lifestyle & Home", "q": "Which plant is famous for thriving on neglect?", "o": ["Fern", "Snake plant", "Hydrangea", "Rosebush"], "a": 1}, {"c": "Lifestyle & Home", "q": "What does 'FIFO' mean in pantry organization?", "o": ["First In, First Out", "Fast In, Fast Out", "Fold In, Fold Out", "Freeze Inside, Freeze Outside"], "a": 0}, {"c": "Lifestyle & Home", "q": "Which appliance uses steam to release wrinkles?", "o": ["Toaster", "Garment steamer", "Blender", "Dehumidifier"], "a": 1}, {"c": "Lifestyle & Home", "q": "What is a 'throw pillow' mainly for?", "o": ["Sleeping upright", "Accent comfort & decor", "Packing shoes", "Draft blocking"], "a": 1}, {"c": "Lifestyle & Home", "q": "Which room benefits most from a dehumidifier?", "o": ["Damp basement", "Sunny porch", "Foyer", "Pantry"], "a": 0}, {"c": "Lifestyle & Home", "q": "What is 'budget billing' on a utility account?", "o": ["Skipping bills", "Averaging monthly payments", "Double charging", "Cash only"], "a": 1}, {"c": "Lifestyle & Home", "q": "Which scent is classic for clean-linen candles?", "o": ["Motor oil", "Cotton & lavender", "Charcoal", "Vinegar"], "a": 1}, {"c": "Lifestyle & Home", "q": "What is a 'runner rug' shaped for?", "o": ["Hallways & galleys", "Circular patios", "King beds", "Dining tables"], "a": 0}, {"c": "Lifestyle & Home", "q": "What helps prevent water rings on wood tables?", "o": ["Coasters", "Paperclips", "Tape", "Clothespins"], "a": 0}, {"c": "Lifestyle & Home", "q": "What does 'ergonomic' mean for an office chair?", "o": ["Brightly colored", "Designed for body support", "Foldable", "Heavy"], "a": 1}, {"c": "Lifestyle & Home", "q": "Which tool clears a slow sink drain mechanically?", "o": ["Zip-it / drain snake", "Feather duster", "Lint brush", "Spatula"], "a": 0}, {"c": "Lifestyle & Home", "q": "What is 'capsule wardrobe'?", "o": ["Space suits", "Small mix-and-match closet", "Raincoats only", "Gym uniforms"], "a": 1}, {"c": "Lifestyle & Home", "q": "Which cleaning agent cuts grease naturally?", "o": ["Dish soap", "Talcum powder", "Hair gel", "Beeswax"], "a": 0}, {"c": "Lifestyle & Home", "q": "What is a 'mudroom'?", "o": ["Garden shed", "Entryway for shoes & coats", "Laundry chute", "Sunroom"], "a": 1}, {"c": "Lifestyle & Home", "q": "What does 'smart thermostat' help automate?", "o": ["Room temperatures", "Dish drying", "Lawn mowing", "Mail sorting"], "a": 0}, {"c": "Lifestyle & Home", "q": "What is the rule of thumb for 'zero-based' budgeting?", "o": ["Spend nothing", "Assign every dollar a job", "Ignore bills", "Use credit only"], "a": 1}, {"c": "Lifestyle & Home", "q": "Which item protects mattresses from spills?", "o": ["Waterproof protector", "Fitted sheet only", "Bed skirt", "Valance"], "a": 0}, {"c": "Nature & Wildlife", "q": "Which ocean is the largest on Earth?", "o": ["Atlantic", "Indian", "Pacific", "Arctic"], "a": 2}, {"c": "Nature & Wildlife", "q": "Which country has the longest coastline?", "o": ["Australia", "Russia", "Canada", "Indonesia"], "a": 2}, {"c": "Nature & Wildlife", "q": "Mount Kilimanjaro is in which country?", "o": ["Kenya", "Tanzania", "Uganda", "Ethiopia"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which desert is the largest hot desert?", "o": ["Gobi", "Kalahari", "Sahara", "Mojave"], "a": 2}, {"c": "Nature & Wildlife", "q": "Which mammal is capable of true sustained flight?", "o": ["Flying squirrel", "Bat", "Sugar glider", "Colugo"], "a": 1}, {"c": "Nature & Wildlife", "q": "What is a group of lions called?", "o": ["Flock", "Pride", "Pack", "School"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which tree produces acorns?", "o": ["Maple", "Oak", "Birch", "Pine"], "a": 1}, {"c": "Nature & Wildlife", "q": "What is the fastest land animal?", "o": ["Pronghorn", "Cheetah", "Greyhound", "Thompson's gazelle"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which bird cannot fly but swims expertly?", "o": ["Ostrich", "Penguin", "Kiwi", "Emu"], "a": 1}, {"c": "Nature & Wildlife", "q": "What do bees turn flower nectar into?", "o": ["Wax", "Honey", "Propolis", "Resin"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which cloud type looks like flat gray blankets?", "o": ["Cumulus", "Stratus", "Cirrus", "Mammatus"], "a": 1}, {"c": "Nature & Wildlife", "q": "Where do monarch butterflies migrate each autumn?", "o": ["Arctic tundra", "Mexico / California groves", "Sahara dunes", "Amazon canopy"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which animal has three hearts?", "o": ["Dolphin", "Octopus", "Shark", "Eagle"], "a": 1}, {"c": "Nature & Wildlife", "q": "What is the tallest grass on Earth?", "o": ["Wheat", "Bamboo", "Rye", "Barley"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which biome has permafrost and low shrubs?", "o": ["Savanna", "Tundra", "Rainforest", "Chaparral"], "a": 1}, {"c": "Nature & Wildlife", "q": "What color is a polar bear's actual skin?", "o": ["Pink", "Black", "White", "Gray"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which national park is famous for Old Faithful?", "o": ["Yosemite", "Yellowstone", "Zion", "Acadia"], "a": 1}, {"c": "Nature & Wildlife", "q": "What process lets plants make food from sunlight?", "o": ["Respiration", "Photosynthesis", "Fermentation", "Transpiration"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which reptile changes color for camouflage & mood?", "o": ["Iguana", "Chameleon", "Gecko", "Tortoise"], "a": 1}, {"c": "Nature & Wildlife", "q": "What is the deepest freshwater lake on Earth?", "o": ["Lake Superior", "Lake Baikal", "Lake Victoria", "Crater Lake"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which pollinator hovers backward?", "o": ["Honeybee", "Hummingbird", "Moth", "Butterfly"], "a": 1}, {"c": "Nature & Wildlife", "q": "What is the largest living land mammal?", "o": ["White rhinoceros", "African bush elephant", "Hippopotamus", "Giraffe"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which season has the shortest daylight in the Northern Hemisphere?", "o": ["Spring", "Winter", "Summer", "Autumn"], "a": 1}, {"c": "Nature & Wildlife", "q": "What causes tides on Earth's oceans?", "o": ["Wind", "Moon's gravity", "Volcanoes", "Coral reefs"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which whale is known for its long spiral tusk?", "o": ["Beluga", "Narwhal", "Orca", "Fin whale"], "a": 1}, {"c": "World & Geography", "q": "What is the smallest independent country by area?", "o": ["Monaco", "Vatican City", "San Marino", "Liechtenstein"], "a": 1}, {"c": "World & Geography", "q": "Which river flows through the most countries?", "o": ["Nile", "Amazon", "Danube", "Mekong"], "a": 2}, {"c": "World & Geography", "q": "What is the capital city of Australia?", "o": ["Sydney", "Melbourne", "Canberra", "Perth"], "a": 2}, {"c": "World & Geography", "q": "Which strait separates Europe and Africa?", "o": ["Bosphorus", "Strait of Gibraltar", "Bering Strait", "Malacca"], "a": 1}, {"c": "World & Geography", "q": "Which South American country speaks Portuguese?", "o": ["Colombia", "Peru", "Brazil", "Chile"], "a": 2}, {"c": "World & Geography", "q": "What is the highest waterfall in the world?", "o": ["Niagara", "Victoria", "Angel Falls", "Iguazu"], "a": 2}, {"c": "World & Geography", "q": "Which island nation is known as Nippon?", "o": ["Taiwan", "Japan", "Philippines", "Sri Lanka"], "a": 1}, {"c": "World & Geography", "q": "Which mountain range divides Europe and Asia?", "o": ["Alps", "Pyrenees", "Ural Mountains", "Carpathians"], "a": 2}, {"c": "World & Geography", "q": "What is the largest island (excluding continents)?", "o": ["Madagascar", "Borneo", "Greenland", "New Guinea"], "a": 2}, {"c": "World & Geography", "q": "Which sea lies between Jordan and Israel?", "o": ["Red Sea", "Dead Sea", "Caspian Sea", "Aegean Sea"], "a": 1}, {"c": "World & Geography", "q": "Which Canadian province is mainly French-speaking?", "o": ["Ontario", "Quebec", "Manitoba", "Nova Scotia"], "a": 1}, {"c": "World & Geography", "q": "Where is Machu Picchu located?", "o": ["Bolivia", "Chile", "Peru", "Ecuador"], "a": 2}, {"c": "World & Geography", "q": "What is the capital of South Korea?", "o": ["Busan", "Seoul", "Incheon", "Daegu"], "a": 1}, {"c": "World & Geography", "q": "Which U.S. state has the most active volcanoes?", "o": ["Hawaii", "Washington", "Alaska", "California"], "a": 2}, {"c": "World & Geography", "q": "Which desert covers northern China and southern Mongolia?", "o": ["Atacama", "Gobi", "Mojave", "Sonoran"], "a": 1}, {"c": "World & Geography", "q": "What is the capital of Egypt?", "o": ["Alexandria", "Cairo", "Luxor", "Giza"], "a": 1}, {"c": "World & Geography", "q": "Which European country is shaped like a boot?", "o": ["Spain", "Italy", "Greece", "Croatia"], "a": 1}, {"c": "World & Geography", "q": "Which ocean borders India to the south?", "o": ["Atlantic", "Indian Ocean", "Pacific", "Arctic"], "a": 1}, {"c": "World & Geography", "q": "What is the capital of Japan?", "o": ["Kyoto", "Osaka", "Tokyo", "Sapporo"], "a": 2}, {"c": "World & Geography", "q": "Which U.S. city is nicknamed the Windy City?", "o": ["Boston", "Chicago", "Denver", "Seattle"], "a": 1}, {"c": "World & Geography", "q": "Which continent has the most countries?", "o": ["Asia", "Africa", "Europe", "South America"], "a": 1}, {"c": "World & Geography", "q": "What is the capital of Brazil?", "o": ["Rio de Janeiro", "Sao Paulo", "Brasilia", "Salvador"], "a": 2}, {"c": "World & Geography", "q": "Which sea is landlocked between Europe and Asia?", "o": ["Caspian Sea", "North Sea", "Coral Sea", "Bering Sea"], "a": 0}, {"c": "World & Geography", "q": "Which river runs through Paris?", "o": ["Thames", "Seine", "Rhine", "Elbe"], "a": 1}, {"c": "World & Geography", "q": "What is the capital of Kenya?", "o": ["Mombasa", "Nairobi", "Kampala", "Addis Ababa"], "a": 1}, {"c": "Science & Space", "q": "Which planet has the most prominent rings?", "o": ["Mars", "Saturn", "Mercury", "Venus"], "a": 1}, {"c": "Science & Space", "q": "What is the chemical symbol for gold?", "o": ["Ag", "Fe", "Au", "Pb"], "a": 2}, {"c": "Science & Space", "q": "Which gas makes up most of Earth's atmosphere?", "o": ["Oxygen", "CO2", "Nitrogen", "Argon"], "a": 2}, {"c": "Science & Space", "q": "Which organ produces insulin?", "o": ["Liver", "Pancreas", "Kidney", "Spleen"], "a": 1}, {"c": "Science & Space", "q": "What is the hardest natural mineral?", "o": ["Quartz", "Topaz", "Diamond", "Corundum"], "a": 2}, {"c": "Science & Space", "q": "How many bones are in an adult human body?", "o": ["186", "206", "226", "246"], "a": 1}, {"c": "Science & Space", "q": "Which planet is closest to the Sun?", "o": ["Venus", "Mercury", "Mars", "Earth"], "a": 1}, {"c": "Science & Space", "q": "Which blood type is the universal RBC donor?", "o": ["AB+", "O-", "A+", "B-"], "a": 1}, {"c": "Science & Space", "q": "What does DNA stand for?", "o": ["Deoxyribonucleic acid", "Diribonucleic acid", "Deoxynitric acid", "Dynamic nucleic acid"], "a": 0}, {"c": "Science & Space", "q": "At what Celsius temp does water boil at sea level?", "o": ["90\u00b0C", "100\u00b0C", "110\u00b0C", "120\u00b0C"], "a": 1}, {"c": "Science & Space", "q": "What is the closest star to Earth?", "o": ["Sirius", "Proxima Centauri", "The Sun", "Betelgeuse"], "a": 2}, {"c": "Science & Space", "q": "Which vitamin forms in skin from sunlight?", "o": ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin K"], "a": 2}, {"c": "Science & Space", "q": "Which instrument measures earthquakes?", "o": ["Barometer", "Seismograph", "Anemometer", "Hygrometer"], "a": 1}, {"c": "Science & Space", "q": "Which metal is liquid at room temperature?", "o": ["Gallium", "Mercury", "Zinc", "Sodium"], "a": 1}, {"c": "Science & Space", "q": "Which organelle is called the cell's powerhouse?", "o": ["Ribosome", "Mitochondria", "Golgi body", "Lysosome"], "a": 1}, {"c": "Science & Space", "q": "Which planet has the Great Red Spot?", "o": ["Jupiter", "Neptune", "Uranus", "Mars"], "a": 0}, {"c": "Science & Space", "q": "What rock type forms from cooled lava?", "o": ["Sedimentary", "Metamorphic", "Igneous", "Limestone"], "a": 2}, {"c": "Science & Space", "q": "How many teeth does a typical adult have?", "o": ["28", "30", "32", "36"], "a": 2}, {"c": "Science & Space", "q": "What is H2O commonly called?", "o": ["Hydrogen peroxide", "Water", "Heavy oil", "Salt water"], "a": 1}, {"c": "Science & Space", "q": "Which planet is known as the Red Planet?", "o": ["Mars", "Venus", "Jupiter", "Saturn"], "a": 0}, {"c": "Science & Space", "q": "What force keeps us on the ground?", "o": ["Magnetism", "Gravity", "Friction", "Tension"], "a": 1}, {"c": "Science & Space", "q": "Which part of the eye controls pupil size?", "o": ["Retina", "Iris", "Cornea", "Lens"], "a": 1}, {"c": "Science & Space", "q": "What is the symbol for iron on the periodic table?", "o": ["Ir", "Fe", "In", "Fr"], "a": 1}, {"c": "Science & Space", "q": "How many planets are in our solar system?", "o": ["7", "8", "9", "10"], "a": 1}, {"c": "Science & Space", "q": "What is the freezing point of water in Fahrenheit?", "o": ["0\u00b0F", "32\u00b0F", "64\u00b0F", "100\u00b0F"], "a": 1}, {"c": "History & Civics", "q": "When was the U.S. Declaration of Independence adopted?", "o": ["1775", "1776", "1783", "1787"], "a": 1}, {"c": "History & Civics", "q": "Who was the first U.S. President?", "o": ["Jefferson", "Washington", "Adams", "Madison"], "a": 1}, {"c": "History & Civics", "q": "Which civilization built the Giza pyramids?", "o": ["Mayans", "Egyptians", "Romans", "Persians"], "a": 1}, {"c": "History & Civics", "q": "What begins with 'We the People'?", "o": ["Bill of Rights", "U.S. Constitution", "Magna Carta", "Gettysburg Address"], "a": 1}, {"c": "History & Civics", "q": "In which decade did humans first land on the Moon?", "o": ["1950s", "1960s", "1970s", "1980s"], "a": 1}, {"c": "History & Civics", "q": "Who was UK Prime Minister during most of WWII?", "o": ["Chamberlain", "Winston Churchill", "Attlee", "Thatcher"], "a": 1}, {"c": "History & Civics", "q": "Which wall fell in November 1989?", "o": ["Hadrian's", "Berlin Wall", "Great Wall", "Antonine"], "a": 1}, {"c": "History & Civics", "q": "First woman to fly solo across the Atlantic?", "o": ["Bessie Coleman", "Amelia Earhart", "Harriet Quimby", "Jacqueline Cochran"], "a": 1}, {"c": "History & Civics", "q": "How many amendments are in the Bill of Rights?", "o": ["8", "10", "12", "15"], "a": 1}, {"c": "History & Civics", "q": "Which ship sank in April 1912?", "o": ["Lusitania", "Titanic", "Britannic", "Olympic"], "a": 1}, {"c": "History & Civics", "q": "Who gave the 'I Have a Dream' speech?", "o": ["Malcolm X", "Martin Luther King Jr.", "John Lewis", "Thurgood Marshall"], "a": 1}, {"c": "History & Civics", "q": "Which empire did Julius Caesar lead?", "o": ["Greek", "Roman", "Ottoman", "Byzantine"], "a": 1}, {"c": "History & Civics", "q": "Name of the Wright brothers' 1903 plane?", "o": ["Spirit", "Flyer", "Kitty Hawk", "Endeavour"], "a": 1}, {"c": "History & Civics", "q": "Who issued the Emancipation Proclamation?", "o": ["Grant", "Abraham Lincoln", "Andrew Johnson", "Theodore Roosevelt"], "a": 1}, {"c": "History & Civics", "q": "Where was Gutenberg's printing press invented?", "o": ["Mainz", "Venice", "Zurich", "Prague"], "a": 0}, {"c": "History & Civics", "q": "Which war was fought between North & South U.S.?", "o": ["Revolutionary", "Civil War", "1812", "Spanish-American"], "a": 1}, {"c": "History & Civics", "q": "First Black U.S. Supreme Court Justice?", "o": ["Thomas", "Thurgood Marshall", "Jackson", "Warren"], "a": 1}, {"c": "History & Civics", "q": "Which country gifted the Statue of Liberty?", "o": ["UK", "France", "Spain", "Italy"], "a": 1}, {"c": "History & Civics", "q": "Who led the first circumnavigation expedition?", "o": ["Da Gama", "Magellan / Elcano", "Cortes", "Cabot"], "a": 1}, {"c": "History & Civics", "q": "How many branches are in the U.S. federal government?", "o": ["2", "3", "4", "5"], "a": 1}, {"c": "History & Civics", "q": "Which U.S. state was the last to join (1959)?", "o": ["Alaska", "Hawaii", "Arizona", "New Mexico"], "a": 1}, {"c": "History & Civics", "q": "What ancient city was buried by Vesuvius?", "o": ["Athens", "Pompeii", "Sparta", "Troy"], "a": 1}, {"c": "History & Civics", "q": "Who was the first woman U.S. Supreme Court Justice?", "o": ["Ruth Bader Ginsburg", "Sandra Day O'Connor", "Sonia Sotomayor", "Elena Kagan"], "a": 1}, {"c": "History & Civics", "q": "What document ended taxation without representation grievances?", "o": ["Declaration", "Constitution", "Treaty of Paris", "Articles"], "a": 0}, {"c": "History & Civics", "q": "Which U.S. president is on the dime?", "o": ["Lincoln", "FDR", "Jefferson", "Jackson"], "a": 1}, {"c": "Movies & TV", "q": "Who co-created Spider-Man in 1962?", "o": ["Lee & Ditko", "Disney", "Lucas", "Kane"], "a": 0}, {"c": "Movies & TV", "q": "Which movie has a DeLorean time machine?", "o": ["Star Wars", "Back to the Future", "Ghostbusters", "Jaws"], "a": 1}, {"c": "Movies & TV", "q": "Coffee shop in 'Friends'?", "o": ["Central Perk", "Java Hut", "Daily Grind", "Bean There"], "a": 0}, {"c": "Movies & TV", "q": "Animated film with clownfish Marlin?", "o": ["Shark Tale", "Finding Nemo", "Moana", "Luca"], "a": 1}, {"c": "Movies & TV", "q": "Composer of 'Star Wars' score?", "o": ["Zimmer", "John Williams", "Silvestri", "Elfman"], "a": 1}, {"c": "Movies & TV", "q": "Color of Dorothy's film shoes in 'Wizard of Oz'?", "o": ["Ruby", "Silver", "Emerald", "Gold"], "a": 0}, {"c": "Movies & TV", "q": "TV game show with 'Come on down!'?", "o": ["Jeopardy!", "Wheel", "The Price Is Right", "Feud"], "a": 2}, {"c": "Movies & TV", "q": "Year original 'Jurassic Park' released?", "o": ["1990", "1993", "1996", "1999"], "a": 1}, {"c": "Movies & TV", "q": "Voiced Genie in 1992 'Aladdin'?", "o": ["Murphy", "Robin Williams", "Castellaneta", "Hanks"], "a": 1}, {"c": "Movies & TV", "q": "Harry Potter's pet owl?", "o": ["Crookshanks", "Hedwig", "Fawkes", "Scabbers"], "a": 1}, {"c": "Movies & TV", "q": "Show set in Hawkins, Indiana?", "o": ["Dark", "Stranger Things", "Wednesday", "Severance"], "a": 1}, {"c": "Movies & TV", "q": "Pill color Neo takes in 'The Matrix'?", "o": ["Blue", "Red", "Green", "Silver"], "a": 1}, {"c": "Movies & TV", "q": "Animated film about D\u00eda de los Muertos?", "o": ["Coco", "Brave", "Tangled", "Frozen"], "a": 0}, {"c": "Movies & TV", "q": "Director of 'E.T.' and 'Jurassic Park'?", "o": ["Spielberg", "Cameron", "Kubrick", "Nolan"], "a": 0}, {"c": "Movies & TV", "q": "Which studio made 'Shrek'?", "o": ["Pixar", "DreamWorks", "Aardman", "Illumination"], "a": 1}, {"c": "Movies & TV", "q": "Classic sitcom starring Lucy Ricardo?", "o": ["Bewitched", "I Love Lucy", "Cheers", "Frasier"], "a": 1}, {"c": "Movies & TV", "q": "Which superhero wields Mjolnir?", "o": ["Iron Man", "Thor", "Hulk", "Hawkeye"], "a": 1}, {"c": "Movies & TV", "q": "In 'Toy Story', what is the cowboy's name?", "o": ["Buzz", "Woody", "Rex", "Hamm"], "a": 1}, {"c": "Movies & TV", "q": "Which movie features a yellow brick road?", "o": ["Cinderella", "The Wizard of Oz", "Peter Pan", "Alice"], "a": 1}, {"c": "Movies & TV", "q": "What is the name of the lion king in 'The Lion King'?", "o": ["Mufasa", "Simba", "Scar", "Timon"], "a": 1}, {"c": "Movies & TV", "q": "Which TV show has a 'Dunder Mifflin' office?", "o": ["Parks & Rec", "The Office", "30 Rock", "Brooklyn 99"], "a": 1}, {"c": "Movies & TV", "q": "Which film won Best Picture for 1994?", "o": ["Pulp Fiction", "Forrest Gump", "Fargo", "Titanic"], "a": 1}, {"c": "Movies & TV", "q": "Which Pixar film features emotions inside Riley's head?", "o": ["Soul", "Inside Out", "Up", "Cars"], "a": 1}, {"c": "Movies & TV", "q": "Who plays Indiana Jones?", "o": ["Harrison Ford", "Tom Cruise", "Brad Pitt", "Mel Gibson"], "a": 0}, {"c": "Movies & TV", "q": "Which animated dog lives with Bluey?", "o": ["Heeler family", "Scooby", "Snoopy", "Goofy"], "a": 0}, {"c": "Food & Culinary", "q": "Main ingredient in traditional guacamole?", "o": ["Tomato", "Avocado", "Mango", "Cucumber"], "a": 1}, {"c": "Food & Culinary", "q": "Which spice comes from crocus stigmas?", "o": ["Turmeric", "Saffron", "Paprika", "Clove"], "a": 1}, {"c": "Food & Culinary", "q": "Italian dish of rice cooked slowly in broth?", "o": ["Risotto", "Paella", "Polenta", "Couscous"], "a": 0}, {"c": "Food & Culinary", "q": "Which cheese is traditionally on Margherita pizza?", "o": ["Cheddar", "Mozzarella", "Swiss", "Brie"], "a": 1}, {"c": "Food & Culinary", "q": "What gives sourdough bread its tang?", "o": ["Baking soda", "Wild yeast & lactobacilli", "Cream of tartar", "Cornstarch"], "a": 1}, {"c": "Food & Culinary", "q": "Which herb is essential to pesto?", "o": ["Dill", "Basil", "Thyme", "Rosemary"], "a": 1}, {"c": "Food & Culinary", "q": "What is the primary grain in sushi rice?", "o": ["Basmati", "Short-grain rice", "Wild rice", "Arborio"], "a": 1}, {"c": "Food & Culinary", "q": "Which fruit is dried to make raisins?", "o": ["Plum", "Grape", "Fig", "Apricot"], "a": 1}, {"c": "Food & Culinary", "q": "What does 'al dente' mean for pasta?", "o": ["Overcooked", "Firm to the bite", "Deep-fried", "Stuffed"], "a": 1}, {"c": "Food & Culinary", "q": "Which nut is inside a classic macaron?", "o": ["Peanut", "Almond", "Walnut", "Pecan"], "a": 1}, {"c": "Food & Culinary", "q": "What is tofu made from?", "o": ["Soybeans", "Chickpeas", "Oats", "Cashews"], "a": 0}, {"c": "Food & Culinary", "q": "Which beverage is brewed from Camellia sinensis?", "o": ["Coffee", "Tea", "Cocoa", "Mate"], "a": 1}, {"c": "Food & Culinary", "q": "What is the main sweetener in baklava?", "o": ["Maple syrup", "Honey", "Molasses", "Agave"], "a": 1}, {"c": "Food & Culinary", "q": "Which Mexican sauce uses chili & chocolate notes?", "o": ["Salsa verde", "Mole", "Pico", "Queso"], "a": 1}, {"c": "Food & Culinary", "q": "What is 'roux' made of?", "o": ["Butter & flour", "Oil & vinegar", "Cream & sugar", "Eggs & milk"], "a": 0}, {"c": "Food & Culinary", "q": "Which citrus is a cross of pomelo & mandarin?", "o": ["Lime", "Orange", "Grapefruit", "Yuzu"], "a": 1}, {"c": "Food & Culinary", "q": "What cooking method browns food in dry heat?", "o": ["Poaching", "Roasting", "Steaming", "Blanching"], "a": 1}, {"c": "Food & Culinary", "q": "Which spice blends cinnamon, nutmeg, cloves & ginger?", "o": ["Curry", "Pumpkin pie spice", "Za'atar", "Sumac"], "a": 1}, {"c": "Food & Culinary", "q": "What is the main ingredient in hummus?", "o": ["Lentils", "Chickpeas", "Black beans", "Edamame"], "a": 1}, {"c": "Food & Culinary", "q": "Which dessert has ladyfingers & espresso?", "o": ["Flan", "Tiramisu", "Cannoli", "Churros"], "a": 1}, {"c": "Food & Culinary", "q": "What does 'zest' come from?", "o": ["Fruit peel", "Seeds", "Juice", "Stem"], "a": 0}, {"c": "Food & Culinary", "q": "Which oil has a high smoke point for frying?", "o": ["Butter", "Avocado oil", "Walnut oil", "Flax oil"], "a": 1}, {"c": "Food & Culinary", "q": "What is a 'roux' thickener alternative from corn?", "o": ["Cornstarch", "Baking powder", "Yeast", "Gelatin"], "a": 0}, {"c": "Food & Culinary", "q": "Which soup is made from beets in Eastern Europe?", "o": ["Pho", "Borscht", "Miso", "Gumbo"], "a": 1}, {"c": "Food & Culinary", "q": "What is 'clarified butter' also called?", "o": ["Margarin", "Ghee", "Aioli", "Crema"], "a": 1}, {"c": "Sports & Games", "q": "Players on a standard soccer field per side?", "o": ["9", "10", "11", "12"], "a": 2}, {"c": "Sports & Games", "q": "Strikes for a baseball out?", "o": ["2", "3", "4", "5"], "a": 1}, {"c": "Sports & Games", "q": "Points for a standard NFL touchdown?", "o": ["3", "6", "7", "8"], "a": 1}, {"c": "Sports & Games", "q": "Zero score in tennis?", "o": ["15", "30", "40", "Love"], "a": 3}, {"c": "Sports & Games", "q": "Rings on the Olympic flag?", "o": ["4", "5", "6", "7"], "a": 1}, {"c": "Sports & Games", "q": "Most FIFA World Cup titles?", "o": ["Germany", "Argentina", "Brazil", "Italy"], "a": 2}, {"c": "Sports & Games", "q": "Squares on a standard chessboard?", "o": ["36", "64", "72", "81"], "a": 1}, {"c": "Sports & Games", "q": "Two strikes in a row in bowling?", "o": ["Turkey", "Double", "Spare", "Eagle"], "a": 1}, {"c": "Sports & Games", "q": "Sport using a shuttlecock?", "o": ["Squash", "Badminton", "Table Tennis", "Racquetball"], "a": 1}, {"c": "Sports & Games", "q": "Approx. marathon distance in miles?", "o": ["20", "24", "26.2", "30"], "a": 2}, {"c": "Sports & Games", "q": "Fruit traditionally served at Wimbledon?", "o": ["Peaches", "Strawberries", "Blueberries", "Cherries"], "a": 1}, {"c": "Sports & Games", "q": "Points for a 3-point shot in basketball?", "o": ["1", "2", "3", "4"], "a": 2}, {"c": "Sports & Games", "q": "Board game with houses & hotels?", "o": ["Scrabble", "Monopoly", "Clue", "Risk"], "a": 1}, {"c": "Sports & Games", "q": "Cards in one suit of a 52-card deck?", "o": ["10", "12", "13", "16"], "a": 2}, {"c": "Sports & Games", "q": "Tour de France leader jersey color?", "o": ["Green", "Polka Dot", "Yellow", "White"], "a": 2}, {"c": "Sports & Games", "q": "April golf major at Augusta?", "o": ["The Open", "PGA", "The Masters", "U.S. Open"], "a": 2}, {"c": "Sports & Games", "q": "Periods in regulation hockey?", "o": ["2", "3", "4", "5"], "a": 1}, {"c": "Sports & Games", "q": "Martial art meaning 'empty hand'?", "o": ["Judo", "Karate", "Kung Fu", "Aikido"], "a": 1}, {"c": "Sports & Games", "q": "Innings in a standard MLB game?", "o": ["6", "7", "9", "10"], "a": 2}, {"c": "Sports & Games", "q": "Term for ending a chess game?", "o": ["Stalemate", "Checkmate", "Castling", "En passant"], "a": 1}, {"c": "Sports & Games", "q": "How many holes in a standard round of golf?", "o": ["9", "12", "18", "24"], "a": 2}, {"c": "Sports & Games", "q": "Surface of a tennis court at Roland Garros?", "o": ["Grass", "Clay", "Carpet", "Wood"], "a": 1}, {"c": "Sports & Games", "q": "How many players on a volleyball court per team?", "o": ["5", "6", "7", "8"], "a": 1}, {"c": "Sports & Games", "q": "What color card means ejection in soccer?", "o": ["Yellow", "Red", "Blue", "Green"], "a": 1}, {"c": "Sports & Games", "q": "Which sport uses a puck?", "o": ["Lacrosse", "Ice Hockey", "Cricket", "Polo"], "a": 1}, {"c": "Arts & Literature", "q": "Who painted 'The Starry Night'?", "o": ["Monet", "Van Gogh", "Dali", "Rembrandt"], "a": 1}, {"c": "Arts & Literature", "q": "Who wrote 'Romeo and Juliet'?", "o": ["Dickens", "Shakespeare", "Twain", "Austen"], "a": 1}, {"c": "Arts & Literature", "q": "Museum in Paris holding the Mona Lisa?", "o": ["Orsay", "Louvre", "Prado", "Uffizi"], "a": 1}, {"c": "Arts & Literature", "q": "Who sculpted marble 'David' in Florence?", "o": ["Donatello", "Bernini", "Michelangelo", "Caravaggio"], "a": 2}, {"c": "Arts & Literature", "q": "Opening line 'Call me Ishmael' belongs to?", "o": ["Treasure Island", "Moby-Dick", "Hamlet", "Dune"], "a": 1}, {"c": "Arts & Literature", "q": "Primary colors that mix to make purple?", "o": ["Red & yellow", "Red & blue", "Blue & green", "Yellow & white"], "a": 1}, {"c": "Arts & Literature", "q": "Author of 'Pride and Prejudice'?", "o": ["Charlotte Bronte", "Jane Austen", "Mary Shelley", "Louisa May Alcott"], "a": 1}, {"c": "Arts & Literature", "q": "What is a haiku's syllable pattern?", "o": ["5-7-5", "3-5-3", "7-5-7", "4-6-4"], "a": 0}, {"c": "Arts & Literature", "q": "Which artist is famous for melting clocks?", "o": ["Picasso", "Salvador Dali", "Matisse", "Warhol"], "a": 1}, {"c": "Arts & Literature", "q": "What is a story's climax?", "o": ["Title page", "Turning point", "Bibliography", "Appendix"], "a": 1}, {"c": "Arts & Literature", "q": "Who wrote '1984'?", "o": ["Aldous Huxley", "George Orwell", "Ray Bradbury", "H.G. Wells"], "a": 1}, {"c": "Arts & Literature", "q": "Sculptor of 'The Thinker'?", "o": ["Rodin", "Canova", "Brancusi", "Moore"], "a": 0}, {"c": "Arts & Literature", "q": "Which literary device compares using 'like' or 'as'?", "o": ["Metaphor", "Simile", "Irony", "Alliteration"], "a": 1}, {"c": "Arts & Literature", "q": "Who painted 'Girl with a Pearl Earring'?", "o": ["Vermeer", "Rubens", "Titian", "Goya"], "a": 0}, {"c": "Arts & Literature", "q": "What is an autobiography?", "o": ["Biography of a king", "Life story written by oneself", "Dictionary", "Atlas"], "a": 1}, {"c": "Arts & Literature", "q": "Which movement used dots of color (pointillism)?", "o": ["Cubism", "Neo-Impressionism", "Baroque", "Surrealism"], "a": 1}, {"c": "Arts & Literature", "q": "Who wrote 'Little Women'?", "o": ["Jane Austen", "Louisa May Alcott", "Emily Bronte", "Virginia Woolf"], "a": 1}, {"c": "Arts & Literature", "q": "What is a sonnet's traditional line count?", "o": ["10", "14", "18", "20"], "a": 1}, {"c": "Arts & Literature", "q": "Which museum is in New York City's Central Park?", "o": ["The Met", "Smithsonian", "Getty", "Louvre"], "a": 0}, {"c": "Arts & Literature", "q": "Who created Sherlock Holmes?", "o": ["Agatha Christie", "Arthur Conan Doyle", "Edgar Allan Poe", "Mark Twain"], "a": 1}, {"c": "Arts & Literature", "q": "What is a 'prologue'?", "o": ["Ending chapter", "Opening introduction", "Table of contents", "Footnote"], "a": 1}, {"c": "Arts & Literature", "q": "Which medium uses pigment mixed with egg yolk?", "o": ["Oil", "Tempera", "Acrylic", "Pastel"], "a": 1}, {"c": "Arts & Literature", "q": "Who wrote 'The Chronicles of Narnia'?", "o": ["J.R.R. Tolkien", "C.S. Lewis", "Roald Dahl", "CS Forester"], "a": 1}, {"c": "Arts & Literature", "q": "What does 'monochrome' mean?", "o": ["One color palette", "Three-dimensional", "Water-soluble", "Framed in gold"], "a": 0}, {"c": "Arts & Literature", "q": "Which poet wrote 'The Raven'?", "o": ["Robert Frost", "Edgar Allan Poe", "Walt Whitman", "Langston Hughes"], "a": 1}];
+const TRIVIA_BANK = [{"c": "Music & Lyrics", "q": "Which artist released the 1982 album 'Thriller'?", "o": ["Prince", "Michael Jackson", "Stevie Wonder", "Lionel Richie"], "a": 1}, {"c": "Music & Lyrics", "q": "What instrument does a cellist play with a bow?", "o": ["Violin", "Cello", "Harp", "Oboe"], "a": 1}, {"c": "Music & Lyrics", "q": "Which Motown group sang 'My Girl'?", "o": ["The Temptations", "The Four Tops", "The Miracles", "The Spinners"], "a": 0}, {"c": "Music & Lyrics", "q": "How many keys are on a standard grand piano?", "o": ["76", "88", "92", "66"], "a": 1}, {"c": "Music & Lyrics", "q": "Which Beatles album features four band members crossing Abbey Road?", "o": ["Let It Be", "Abbey Road", "Revolver", "Help!"], "a": 1}, {"c": "Music & Lyrics", "q": "What does 'forte' mean on sheet music?", "o": ["Softly", "Loudly", "Slowly", "Quickly"], "a": 1}, {"c": "Music & Lyrics", "q": "Which genre originated in Jamaica in the late 1960s?", "o": ["Salsa", "Reggae", "Bluegrass", "Bossa Nova"], "a": 1}, {"c": "Music & Lyrics", "q": "Who sang 'Respect' in 1967?", "o": ["Gladys Knight", "Aretha Franklin", "Diana Ross", "Etta James"], "a": 1}, {"c": "Music & Lyrics", "q": "How many strings does a standard electric guitar have?", "o": ["4", "5", "6", "8"], "a": 2}, {"c": "Music & Lyrics", "q": "Which brass instrument uses a slide instead of valves?", "o": ["Trumpet", "Trombone", "French Horn", "Tuba"], "a": 1}, {"c": "Music & Lyrics", "q": "What is the traditional name for a four-person vocal group?", "o": ["Trio", "Barbershop Quartet", "Octet", "Duet"], "a": 1}, {"c": "Music & Lyrics", "q": "Which composer wrote 'Ode to Joy' in his Ninth Symphony?", "o": ["Mozart", "Beethoven", "Bach", "Chopin"], "a": 1}, {"c": "Music & Lyrics", "q": "In gospel music, what is a 'vamp'?", "o": ["A repeated chord groove", "A drum solo", "A key change", "A choir robe"], "a": 0}, {"c": "Music & Lyrics", "q": "Which woodwind instrument has a double reed?", "o": ["Flute", "Oboe", "Clarinet", "Piccolo"], "a": 1}, {"c": "Music & Lyrics", "q": "What tempo marking means 'walking speed'?", "o": ["Allegro", "Andante", "Largo", "Presto"], "a": 1}, {"c": "Music & Lyrics", "q": "Which decade popularized disco music?", "o": ["1950s", "1970s", "1990s", "2010s"], "a": 1}, {"c": "Music & Lyrics", "q": "What is the lowest-pitched voice in a choir?", "o": ["Alto", "Bass", "Tenor", "Soprano"], "a": 1}, {"c": "Music & Lyrics", "q": "Which country is the birthplace of flamenco?", "o": ["Portugal", "Spain", "Argentina", "Mexico"], "a": 1}, {"c": "Music & Lyrics", "q": "What does a 'crescendo' tell musicians to do?", "o": ["Gradually get louder", "Stop playing", "Repeat the chorus", "Play staccato"], "a": 0}, {"c": "Music & Lyrics", "q": "Which percussion instrument is tuned to specific notes?", "o": ["Triangle", "Marimba", "Tambourine", "Cowbell"], "a": 1}, {"c": "Music & Lyrics", "q": "Which singer is nicknamed the 'Queen of Soul'?", "o": ["Whitney Houston", "Aretha Franklin", "Patti LaBelle", "Alicia Keys"], "a": 1}, {"c": "Music & Lyrics", "q": "What is a 'capo' used for on a guitar?", "o": ["Tuning by ear", "Raising pitch across frets", "Cleaning strings", "Holding picks"], "a": 1}, {"c": "Music & Lyrics", "q": "Which music award is symbolized by a golden gramophone?", "o": ["Emmy", "Grammy", "Tony", "Oscar"], "a": 1}, {"c": "Music & Lyrics", "q": "How many beats are in a standard waltz measure?", "o": ["2", "3", "4", "6"], "a": 1}, {"c": "Music & Lyrics", "q": "Which band recorded 'Bohemian Rhapsody'?", "o": ["Queen", "The Police", "Dire Straits", "Genesis"], "a": 0}, {"c": "Bible & Faith", "q": "How many days and nights did Noah's rain fall in Genesis?", "o": ["7", "30", "40", "100"], "a": 2}, {"c": "Bible & Faith", "q": "Who led the Israelites out of Egypt?", "o": ["Joshua", "Moses", "Aaron", "Caleb"], "a": 1}, {"c": "Bible & Faith", "q": "Which city's walls fell after Joshua's army marched around them?", "o": ["Nazareth", "Jericho", "Nineveh", "Samaria"], "a": 1}, {"c": "Bible & Faith", "q": "Who was swallowed by a great fish after fleeing from Nineveh?", "o": ["Jonah", "Elijah", "Job", "Amos"], "a": 0}, {"c": "Bible & Faith", "q": "Which apostle denied Jesus three times before the rooster crowed?", "o": ["John", "Thomas", "Peter", "Andrew"], "a": 2}, {"c": "Bible & Faith", "q": "Where was Daniel thrown for praying?", "o": ["Fiery furnace", "Lions' den", "Deep well", "Royal dungeon"], "a": 1}, {"c": "Bible & Faith", "q": "What did King Solomon ask God to grant him?", "o": ["Riches", "Wisdom", "Long life", "Victory"], "a": 1}, {"c": "Bible & Faith", "q": "Which river was Jesus baptized in?", "o": ["Nile", "Euphrates", "Jordan", "Tigris"], "a": 2}, {"c": "Bible & Faith", "q": "Who interpreted Pharaoh's dreams in Egypt?", "o": ["Jacob", "Joseph", "Benjamin", "Isaac"], "a": 1}, {"c": "Bible & Faith", "q": "What is the shortest verse in the English Bible?", "o": ["Rejoice always.", "Jesus wept.", "Pray continually.", "God is love."], "a": 1}, {"c": "Bible & Faith", "q": "Which queen visited King Solomon to test his wisdom?", "o": ["Queen of Sheba", "Esther", "Vashti", "Jezebel"], "a": 0}, {"c": "Bible & Faith", "q": "How many disciples did Jesus choose?", "o": ["10", "12", "14", "7"], "a": 1}, {"c": "Bible & Faith", "q": "What is the final book of the Bible?", "o": ["Jude", "Acts", "Revelation", "Malachi"], "a": 2}, {"c": "Bible & Faith", "q": "Which judge of Israel was known for his strength?", "o": ["Gideon", "Samson", "Ehud", "Samuel"], "a": 1}, {"c": "Bible & Faith", "q": "Who built the ark according to Genesis?", "o": ["Abraham", "Noah", "Isaac", "Lot"], "a": 1}, {"c": "Bible & Faith", "q": "Which book comes right after Genesis?", "o": ["Leviticus", "Exodus", "Numbers", "Deuteronomy"], "a": 1}, {"c": "Bible & Faith", "q": "What was Matthew's occupation before following Jesus?", "o": ["Carpenter", "Tax collector", "Fisherman", "Shepherd"], "a": 1}, {"c": "Bible & Faith", "q": "Who was Ruth's loyal mother-in-law?", "o": ["Naomi", "Miriam", "Deborah", "Sarah"], "a": 0}, {"c": "Bible & Faith", "q": "In which town was Jesus born?", "o": ["Nazareth", "Bethlehem", "Cana", "Capernaum"], "a": 1}, {"c": "Bible & Faith", "q": "How many plagues struck Egypt before the Exodus?", "o": ["7", "10", "12", "3"], "a": 1}, {"c": "Bible & Faith", "q": "Which prophet was fed by ravens?", "o": ["Elijah", "Isaiah", "Jeremiah", "Micah"], "a": 0}, {"c": "Bible & Faith", "q": "What fruit is mentioned in the parable of the sower's good soil?", "o": ["Crop / Harvest", "Olives", "Figs", "Dates"], "a": 0}, {"c": "Bible & Faith", "q": "Who wrote many of the Psalms?", "o": ["Solomon", "David", "Asaph", "Ezra"], "a": 1}, {"c": "Bible & Faith", "q": "Which disciple walked on water toward Jesus?", "o": ["Philip", "Peter", "James", "Bartholomew"], "a": 1}, {"c": "Bible & Faith", "q": "What is the first commandment about having other gods?", "o": ["Honor parents", "Have no other gods", "Keep Sabbath", "Do not steal"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'spill the tea' mean in everyday slang?", "o": ["Make hot drinks", "Share gossip", "Clean a mess", "Cancel plans"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'bite the bullet' mean?", "o": ["Eat quickly", "Face a tough task bravely", "Win an argument", "Leave early"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'no cap' mean?", "o": ["No hat allowed", "No lie / for real", "Too expensive", "Wait a minute"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'under the weather' mean?", "o": ["Standing outside", "Feeling slightly sick", "In a bad mood", "Caught in rain"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'break a leg' mean to a performer?", "o": ["Take a break", "Good luck", "Sit down", "Sing louder"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'ghosting' someone mean?", "o": ["Halloween pranks", "Suddenly cutting off contact", "Telling ghost stories", "Moving away"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'hit the nail on the head' mean?", "o": ["Make a mistake", "Get it exactly right", "Work overtime", "Build furniture"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'lowkey' usually describe?", "o": ["Loudly bragging", "Quietly or subtly", "Very angry", "Totally broke"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'cost an arm and a leg' mean?", "o": ["Risky surgery", "Very expensive", "Quick workout", "Bad balance"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'bet' mean as a quick slang reply?", "o": ["I doubt it", "Agreed / sure", "Not today", "Ask later"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'on thin ice' mean?", "o": ["Skating safely", "In a risky situation", "Feeling cold", "Winning easily"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'vibing' mean?", "o": ["Relaxing / matching mood", "Running fast", "Arguing loudly", "Packing bags"], "a": 0}, {"c": "Slang & Sayings", "q": "What does 'once in a blue moon' mean?", "o": ["Every Tuesday", "Very rarely", "At midnight", "Every winter"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'sus' shorten?", "o": ["Suspend", "Suspicious", "Sustain", "Suspects"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'burn the midnight oil' mean?", "o": ["Stay up late working", "Light candles", "Waste fuel", "Cook dinner"], "a": 0}, {"c": "Slang & Sayings", "q": "What does 'flex' mean in casual slang?", "o": ["Stretch muscles", "Show off", "Borrow money", "Apologize"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'ball is in your court' mean?", "o": ["Game is tied", "It is your turn to decide", "Ref blew whistle", "Time is up"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'R.I.P.' literally stand for in Latin?", "o": ["Rest in peace", "Read in public", "Run in place", "Rise in power"], "a": 0}, {"c": "Slang & Sayings", "q": "What does 'spill the beans' mean?", "o": ["Drop dinner", "Reveal a secret", "Buy groceries", "Start late"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'betting on the wrong horse' mean?", "o": ["Backing the losing side", "Riding backwards", "Skipping a race", "Overpaying"], "a": 0}, {"c": "Slang & Sayings", "q": "What does 'clutch' mean when someone delivers?", "o": ["Fails badly", "Comes through under pressure", "Sleeps in", "Leaves early"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'cut corners' mean?", "o": ["Drive fast", "Take shortcuts to save time/money", "Decorate walls", "Fold paper"], "a": 1}, {"c": "Slang & Sayings", "q": "What does 'stand by me' mean in idioms?", "o": ["Stay loyal and supportive", "Wait in line", "Step aside", "Keep quiet"], "a": 0}, {"c": "Slang & Sayings", "q": "What does 'salt of the earth' describe?", "o": ["Honest, dependable people", "Ocean water", "Cooking spices", "Desert soil"], "a": 0}, {"c": "Slang & Sayings", "q": "What does 'say less' mean?", "o": ["Talk louder", "I already understand", "Repeat that", "Write more"], "a": 1}, {"c": "Lifestyle & Home", "q": "What does 'hygge' celebrate?", "o": ["Cozy comfort and warmth", "Fast travel", "Strict dieting", "Loud parties"], "a": 0}, {"c": "Lifestyle & Home", "q": "Which room usually has a backsplash?", "o": ["Garage", "Kitchen", "Attic", "Coat closet"], "a": 1}, {"c": "Lifestyle & Home", "q": "What is the purpose of a dimmer switch?", "o": ["Change Wi-Fi", "Adjust light brightness", "Lock doors", "Cool air"], "a": 1}, {"c": "Lifestyle & Home", "q": "Which fabric is naturally breathable and comes from flax?", "o": ["Polyester", "Linen", "Nylon", "Acrylic"], "a": 1}, {"c": "Lifestyle & Home", "q": "What does 'decluttering' focus on?", "o": ["Buying more decor", "Removing excess items", "Painting ceilings", "Mowing lawns"], "a": 1}, {"c": "Lifestyle & Home", "q": "What is a 'duvet'?", "o": ["A window blind", "A soft quilt insert in a cover", "A doormat", "A spice rack"], "a": 1}, {"c": "Lifestyle & Home", "q": "Which household item removes lint from sweaters?", "o": ["Squeegee", "Lint roller", "Plunger", "Trowel"], "a": 1}, {"c": "Lifestyle & Home", "q": "What is 'meal prep'?", "o": ["Ordering takeout", "Planning & cooking meals ahead", "Washing dishes", "Setting the table"], "a": 1}, {"c": "Lifestyle & Home", "q": "Which plant is famous for thriving on neglect?", "o": ["Fern", "Snake plant", "Hydrangea", "Rosebush"], "a": 1}, {"c": "Lifestyle & Home", "q": "What does 'FIFO' mean in pantry organization?", "o": ["First In, First Out", "Fast In, Fast Out", "Fold In, Fold Out", "Freeze Inside, Freeze Outside"], "a": 0}, {"c": "Lifestyle & Home", "q": "Which appliance uses steam to release wrinkles?", "o": ["Toaster", "Garment steamer", "Blender", "Dehumidifier"], "a": 1}, {"c": "Lifestyle & Home", "q": "What is a 'throw pillow' mainly for?", "o": ["Sleeping upright", "Accent comfort & decor", "Packing shoes", "Draft blocking"], "a": 1}, {"c": "Lifestyle & Home", "q": "Which room benefits most from a dehumidifier?", "o": ["Damp basement", "Sunny porch", "Foyer", "Pantry"], "a": 0}, {"c": "Lifestyle & Home", "q": "What is 'budget billing' on a utility account?", "o": ["Skipping bills", "Averaging monthly payments", "Double charging", "Cash only"], "a": 1}, {"c": "Lifestyle & Home", "q": "Which scent is classic for clean-linen candles?", "o": ["Motor oil", "Cotton & lavender", "Charcoal", "Vinegar"], "a": 1}, {"c": "Lifestyle & Home", "q": "What is a 'runner rug' shaped for?", "o": ["Hallways & galleys", "Circular patios", "King beds", "Dining tables"], "a": 0}, {"c": "Lifestyle & Home", "q": "What helps prevent water rings on wood tables?", "o": ["Coasters", "Paperclips", "Tape", "Clothespins"], "a": 0}, {"c": "Lifestyle & Home", "q": "What does 'ergonomic' mean for an office chair?", "o": ["Brightly colored", "Designed for body support", "Foldable", "Heavy"], "a": 1}, {"c": "Lifestyle & Home", "q": "Which tool clears a slow sink drain mechanically?", "o": ["Zip-it / drain snake", "Feather duster", "Lint brush", "Spatula"], "a": 0}, {"c": "Lifestyle & Home", "q": "What is 'capsule wardrobe'?", "o": ["Space suits", "Small mix-and-match closet", "Raincoats only", "Gym uniforms"], "a": 1}, {"c": "Lifestyle & Home", "q": "Which cleaning agent cuts grease naturally?", "o": ["Dish soap", "Talcum powder", "Hair gel", "Beeswax"], "a": 0}, {"c": "Lifestyle & Home", "q": "What is a 'mudroom'?", "o": ["Garden shed", "Entryway for shoes & coats", "Laundry chute", "Sunroom"], "a": 1}, {"c": "Lifestyle & Home", "q": "What does 'smart thermostat' help automate?", "o": ["Room temperatures", "Dish drying", "Lawn mowing", "Mail sorting"], "a": 0}, {"c": "Lifestyle & Home", "q": "What is the rule of thumb for 'zero-based' budgeting?", "o": ["Spend nothing", "Assign every dollar a job", "Ignore bills", "Use credit only"], "a": 1}, {"c": "Lifestyle & Home", "q": "Which item protects mattresses from spills?", "o": ["Waterproof protector", "Fitted sheet only", "Bed skirt", "Valance"], "a": 0}, {"c": "Nature & Wildlife", "q": "Which ocean is the largest on Earth?", "o": ["Atlantic", "Indian", "Pacific", "Arctic"], "a": 2}, {"c": "Nature & Wildlife", "q": "Which country has the longest coastline?", "o": ["Australia", "Russia", "Canada", "Indonesia"], "a": 2}, {"c": "Nature & Wildlife", "q": "Mount Kilimanjaro is in which country?", "o": ["Kenya", "Tanzania", "Uganda", "Ethiopia"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which desert is the largest hot desert?", "o": ["Gobi", "Kalahari", "Sahara", "Mojave"], "a": 2}, {"c": "Nature & Wildlife", "q": "Which mammal is capable of true sustained flight?", "o": ["Flying squirrel", "Bat", "Sugar glider", "Colugo"], "a": 1}, {"c": "Nature & Wildlife", "q": "What is a group of lions called?", "o": ["Flock", "Pride", "Pack", "School"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which tree produces acorns?", "o": ["Maple", "Oak", "Birch", "Pine"], "a": 1}, {"c": "Nature & Wildlife", "q": "What is the fastest land animal?", "o": ["Pronghorn", "Cheetah", "Greyhound", "Thompson's gazelle"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which bird cannot fly but swims expertly?", "o": ["Ostrich", "Penguin", "Kiwi", "Emu"], "a": 1}, {"c": "Nature & Wildlife", "q": "What do bees turn flower nectar into?", "o": ["Wax", "Honey", "Propolis", "Resin"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which cloud type looks like flat gray blankets?", "o": ["Cumulus", "Stratus", "Cirrus", "Mammatus"], "a": 1}, {"c": "Nature & Wildlife", "q": "Where do monarch butterflies migrate each autumn?", "o": ["Arctic tundra", "Mexico / California groves", "Sahara dunes", "Amazon canopy"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which animal has three hearts?", "o": ["Dolphin", "Octopus", "Shark", "Eagle"], "a": 1}, {"c": "Nature & Wildlife", "q": "What is the tallest grass on Earth?", "o": ["Wheat", "Bamboo", "Rye", "Barley"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which biome has permafrost and low shrubs?", "o": ["Savanna", "Tundra", "Rainforest", "Chaparral"], "a": 1}, {"c": "Nature & Wildlife", "q": "What color is a polar bear's actual skin?", "o": ["Pink", "Black", "White", "Gray"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which national park is famous for Old Faithful?", "o": ["Yosemite", "Yellowstone", "Zion", "Acadia"], "a": 1}, {"c": "Nature & Wildlife", "q": "What process lets plants make food from sunlight?", "o": ["Respiration", "Photosynthesis", "Fermentation", "Transpiration"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which reptile changes color for camouflage & mood?", "o": ["Iguana", "Chameleon", "Gecko", "Tortoise"], "a": 1}, {"c": "Nature & Wildlife", "q": "What is the deepest freshwater lake on Earth?", "o": ["Lake Superior", "Lake Baikal", "Lake Victoria", "Crater Lake"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which pollinator hovers backward?", "o": ["Honeybee", "Hummingbird", "Moth", "Butterfly"], "a": 1}, {"c": "Nature & Wildlife", "q": "What is the largest living land mammal?", "o": ["White rhinoceros", "African bush elephant", "Hippopotamus", "Giraffe"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which season has the shortest daylight in the Northern Hemisphere?", "o": ["Spring", "Winter", "Summer", "Autumn"], "a": 1}, {"c": "Nature & Wildlife", "q": "What causes tides on Earth's oceans?", "o": ["Wind", "Moon's gravity", "Volcanoes", "Coral reefs"], "a": 1}, {"c": "Nature & Wildlife", "q": "Which whale is known for its long spiral tusk?", "o": ["Beluga", "Narwhal", "Orca", "Fin whale"], "a": 1}, {"c": "World & Geography", "q": "What is the smallest independent country by area?", "o": ["Monaco", "Vatican City", "San Marino", "Liechtenstein"], "a": 1}, {"c": "World & Geography", "q": "Which river flows through the most countries?", "o": ["Nile", "Amazon", "Danube", "Mekong"], "a": 2}, {"c": "World & Geography", "q": "What is the capital city of Australia?", "o": ["Sydney", "Melbourne", "Canberra", "Perth"], "a": 2}, {"c": "World & Geography", "q": "Which strait separates Europe and Africa?", "o": ["Bosphorus", "Strait of Gibraltar", "Bering Strait", "Malacca"], "a": 1}, {"c": "World & Geography", "q": "Which South American country speaks Portuguese?", "o": ["Colombia", "Peru", "Brazil", "Chile"], "a": 2}, {"c": "World & Geography", "q": "What is the highest waterfall in the world?", "o": ["Niagara", "Victoria", "Angel Falls", "Iguazu"], "a": 2}, {"c": "World & Geography", "q": "Which island nation is known as Nippon?", "o": ["Taiwan", "Japan", "Philippines", "Sri Lanka"], "a": 1}, {"c": "World & Geography", "q": "Which mountain range divides Europe and Asia?", "o": ["Alps", "Pyrenees", "Ural Mountains", "Carpathians"], "a": 2}, {"c": "World & Geography", "q": "What is the largest island (excluding continents)?", "o": ["Madagascar", "Borneo", "Greenland", "New Guinea"], "a": 2}, {"c": "World & Geography", "q": "Which sea lies between Jordan and Israel?", "o": ["Red Sea", "Dead Sea", "Caspian Sea", "Aegean Sea"], "a": 1}, {"c": "World & Geography", "q": "Which Canadian province is mainly French-speaking?", "o": ["Ontario", "Quebec", "Manitoba", "Nova Scotia"], "a": 1}, {"c": "World & Geography", "q": "Where is Machu Picchu located?", "o": ["Bolivia", "Chile", "Peru", "Ecuador"], "a": 2}, {"c": "World & Geography", "q": "What is the capital of South Korea?", "o": ["Busan", "Seoul", "Incheon", "Daegu"], "a": 1}, {"c": "World & Geography", "q": "Which U.S. state has the most active volcanoes?", "o": ["Hawaii", "Washington", "Alaska", "California"], "a": 2}, {"c": "World & Geography", "q": "Which desert covers northern China and southern Mongolia?", "o": ["Atacama", "Gobi", "Mojave", "Sonoran"], "a": 1}, {"c": "World & Geography", "q": "What is the capital of Egypt?", "o": ["Alexandria", "Cairo", "Luxor", "Giza"], "a": 1}, {"c": "World & Geography", "q": "Which European country is shaped like a boot?", "o": ["Spain", "Italy", "Greece", "Croatia"], "a": 1}, {"c": "World & Geography", "q": "Which ocean borders India to the south?", "o": ["Atlantic", "Indian Ocean", "Pacific", "Arctic"], "a": 1}, {"c": "World & Geography", "q": "What is the capital of Japan?", "o": ["Kyoto", "Osaka", "Tokyo", "Sapporo"], "a": 2}, {"c": "World & Geography", "q": "Which U.S. city is nicknamed the Windy City?", "o": ["Boston", "Chicago", "Denver", "Seattle"], "a": 1}, {"c": "World & Geography", "q": "Which continent has the most countries?", "o": ["Asia", "Africa", "Europe", "South America"], "a": 1}, {"c": "World & Geography", "q": "What is the capital of Brazil?", "o": ["Rio de Janeiro", "Sao Paulo", "Brasilia", "Salvador"], "a": 2}, {"c": "World & Geography", "q": "Which sea is landlocked between Europe and Asia?", "o": ["Caspian Sea", "North Sea", "Coral Sea", "Bering Sea"], "a": 0}, {"c": "World & Geography", "q": "Which river runs through Paris?", "o": ["Thames", "Seine", "Rhine", "Elbe"], "a": 1}, {"c": "World & Geography", "q": "What is the capital of Kenya?", "o": ["Mombasa", "Nairobi", "Kampala", "Addis Ababa"], "a": 1}, {"c": "Science & Space", "q": "Which planet has the most prominent rings?", "o": ["Mars", "Saturn", "Mercury", "Venus"], "a": 1}, {"c": "Science & Space", "q": "What is the chemical symbol for gold?", "o": ["Ag", "Fe", "Au", "Pb"], "a": 2}, {"c": "Science & Space", "q": "Which gas makes up most of Earth's atmosphere?", "o": ["Oxygen", "CO2", "Nitrogen", "Argon"], "a": 2}, {"c": "Science & Space", "q": "Which organ produces insulin?", "o": ["Liver", "Pancreas", "Kidney", "Spleen"], "a": 1}, {"c": "Science & Space", "q": "What is the hardest natural mineral?", "o": ["Quartz", "Topaz", "Diamond", "Corundum"], "a": 2}, {"c": "Science & Space", "q": "How many bones are in an adult human body?", "o": ["186", "206", "226", "246"], "a": 1}, {"c": "Science & Space", "q": "Which planet is closest to the Sun?", "o": ["Venus", "Mercury", "Mars", "Earth"], "a": 1}, {"c": "Science & Space", "q": "Which blood type is the universal RBC donor?", "o": ["AB+", "O-", "A+", "B-"], "a": 1}, {"c": "Science & Space", "q": "What does DNA stand for?", "o": ["Deoxyribonucleic acid", "Diribonucleic acid", "Deoxynitric acid", "Dynamic nucleic acid"], "a": 0}, {"c": "Science & Space", "q": "At what Celsius temp does water boil at sea level?", "o": ["90°C", "100°C", "110°C", "120°C"], "a": 1}, {"c": "Science & Space", "q": "What is the closest star to Earth?", "o": ["Sirius", "Proxima Centauri", "The Sun", "Betelgeuse"], "a": 2}, {"c": "Science & Space", "q": "Which vitamin forms in skin from sunlight?", "o": ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin K"], "a": 2}, {"c": "Science & Space", "q": "Which instrument measures earthquakes?", "o": ["Barometer", "Seismograph", "Anemometer", "Hygrometer"], "a": 1}, {"c": "Science & Space", "q": "Which metal is liquid at room temperature?", "o": ["Gallium", "Mercury", "Zinc", "Sodium"], "a": 1}, {"c": "Science & Space", "q": "Which organelle is called the cell's powerhouse?", "o": ["Ribosome", "Mitochondria", "Golgi body", "Lysosome"], "a": 1}, {"c": "Science & Space", "q": "Which planet has the Great Red Spot?", "o": ["Jupiter", "Neptune", "Uranus", "Mars"], "a": 0}, {"c": "Science & Space", "q": "What rock type forms from cooled lava?", "o": ["Sedimentary", "Metamorphic", "Igneous", "Limestone"], "a": 2}, {"c": "Science & Space", "q": "How many teeth does a typical adult have?", "o": ["28", "30", "32", "36"], "a": 2}, {"c": "Science & Space", "q": "What is H2O commonly called?", "o": ["Hydrogen peroxide", "Water", "Heavy oil", "Salt water"], "a": 1}, {"c": "Science & Space", "q": "Which planet is known as the Red Planet?", "o": ["Mars", "Venus", "Jupiter", "Saturn"], "a": 0}, {"c": "Science & Space", "q": "What force keeps us on the ground?", "o": ["Magnetism", "Gravity", "Friction", "Tension"], "a": 1}, {"c": "Science & Space", "q": "Which part of the eye controls pupil size?", "o": ["Retina", "Iris", "Cornea", "Lens"], "a": 1}, {"c": "Science & Space", "q": "What is the symbol for iron on the periodic table?", "o": ["Ir", "Fe", "In", "Fr"], "a": 1}, {"c": "Science & Space", "q": "How many planets are in our solar system?", "o": ["7", "8", "9", "10"], "a": 1}, {"c": "Science & Space", "q": "What is the freezing point of water in Fahrenheit?", "o": ["0°F", "32°F", "64°F", "100°F"], "a": 1}, {"c": "History & Civics", "q": "When was the U.S. Declaration of Independence adopted?", "o": ["1775", "1776", "1783", "1787"], "a": 1}, {"c": "History & Civics", "q": "Who was the first U.S. President?", "o": ["Jefferson", "Washington", "Adams", "Madison"], "a": 1}, {"c": "History & Civics", "q": "Which civilization built the Giza pyramids?", "o": ["Mayans", "Egyptians", "Romans", "Persians"], "a": 1}, {"c": "History & Civics", "q": "What begins with 'We the People'?", "o": ["Bill of Rights", "U.S. Constitution", "Magna Carta", "Gettysburg Address"], "a": 1}, {"c": "History & Civics", "q": "In which decade did humans first land on the Moon?", "o": ["1950s", "1960s", "1970s", "1980s"], "a": 1}, {"c": "History & Civics", "q": "Who was UK Prime Minister during most of WWII?", "o": ["Chamberlain", "Winston Churchill", "Attlee", "Thatcher"], "a": 1}, {"c": "History & Civics", "q": "Which wall fell in November 1989?", "o": ["Hadrian's", "Berlin Wall", "Great Wall", "Antonine"], "a": 1}, {"c": "History & Civics", "q": "First woman to fly solo across the Atlantic?", "o": ["Bessie Coleman", "Amelia Earhart", "Harriet Quimby", "Jacqueline Cochran"], "a": 1}, {"c": "History & Civics", "q": "How many amendments are in the Bill of Rights?", "o": ["8", "10", "12", "15"], "a": 1}, {"c": "History & Civics", "q": "Which ship sank in April 1912?", "o": ["Lusitania", "Titanic", "Britannic", "Olympic"], "a": 1}, {"c": "History & Civics", "q": "Who gave the 'I Have a Dream' speech?", "o": ["Malcolm X", "Martin Luther King Jr.", "John Lewis", "Thurgood Marshall"], "a": 1}, {"c": "History & Civics", "q": "Which empire did Julius Caesar lead?", "o": ["Greek", "Roman", "Ottoman", "Byzantine"], "a": 1}, {"c": "History & Civics", "q": "Name of the Wright brothers' 1903 plane?", "o": ["Spirit", "Flyer", "Kitty Hawk", "Endeavour"], "a": 1}, {"c": "History & Civics", "q": "Who issued the Emancipation Proclamation?", "o": ["Grant", "Abraham Lincoln", "Andrew Johnson", "Theodore Roosevelt"], "a": 1}, {"c": "History & Civics", "q": "Where was Gutenberg's printing press invented?", "o": ["Mainz", "Venice", "Zurich", "Prague"], "a": 0}, {"c": "History & Civics", "q": "Which war was fought between North & South U.S.?", "o": ["Revolutionary", "Civil War", "1812", "Spanish-American"], "a": 1}, {"c": "History & Civics", "q": "First Black U.S. Supreme Court Justice?", "o": ["Thomas", "Thurgood Marshall", "Jackson", "Warren"], "a": 1}, {"c": "History & Civics", "q": "Which country gifted the Statue of Liberty?", "o": ["UK", "France", "Spain", "Italy"], "a": 1}, {"c": "History & Civics", "q": "Who led the first circumnavigation expedition?", "o": ["Da Gama", "Magellan / Elcano", "Cortes", "Cabot"], "a": 1}, {"c": "History & Civics", "q": "How many branches are in the U.S. federal government?", "o": ["2", "3", "4", "5"], "a": 1}, {"c": "History & Civics", "q": "Which U.S. state was the last to join (1959)?", "o": ["Alaska", "Hawaii", "Arizona", "New Mexico"], "a": 1}, {"c": "History & Civics", "q": "What ancient city was buried by Vesuvius?", "o": ["Athens", "Pompeii", "Sparta", "Troy"], "a": 1}, {"c": "History & Civics", "q": "Who was the first woman U.S. Supreme Court Justice?", "o": ["Ruth Bader Ginsburg", "Sandra Day O'Connor", "Sonia Sotomayor", "Elena Kagan"], "a": 1}, {"c": "History & Civics", "q": "What document ended taxation without representation grievances?", "o": ["Declaration", "Constitution", "Treaty of Paris", "Articles"], "a": 0}, {"c": "History & Civics", "q": "Which U.S. president is on the dime?", "o": ["Lincoln", "FDR", "Jefferson", "Jackson"], "a": 1}, {"c": "Movies & TV", "q": "Who co-created Spider-Man in 1962?", "o": ["Lee & Ditko", "Disney", "Lucas", "Kane"], "a": 0}, {"c": "Movies & TV", "q": "Which movie has a DeLorean time machine?", "o": ["Star Wars", "Back to the Future", "Ghostbusters", "Jaws"], "a": 1}, {"c": "Movies & TV", "q": "Coffee shop in 'Friends'?", "o": ["Central Perk", "Java Hut", "Daily Grind", "Bean There"], "a": 0}, {"c": "Movies & TV", "q": "Animated film with clownfish Marlin?", "o": ["Shark Tale", "Finding Nemo", "Moana", "Luca"], "a": 1}, {"c": "Movies & TV", "q": "Composer of 'Star Wars' score?", "o": ["Zimmer", "John Williams", "Silvestri", "Elfman"], "a": 1}, {"c": "Movies & TV", "q": "Color of Dorothy's film shoes in 'Wizard of Oz'?", "o": ["Ruby", "Silver", "Emerald", "Gold"], "a": 0}, {"c": "Movies & TV", "q": "TV game show with 'Come on down!'?", "o": ["Jeopardy!", "Wheel", "The Price Is Right", "Feud"], "a": 2}, {"c": "Movies & TV", "q": "Year original 'Jurassic Park' released?", "o": ["1990", "1993", "1996", "1999"], "a": 1}, {"c": "Movies & TV", "q": "Voiced Genie in 1992 'Aladdin'?", "o": ["Murphy", "Robin Williams", "Castellaneta", "Hanks"], "a": 1}, {"c": "Movies & TV", "q": "Harry Potter's pet owl?", "o": ["Crookshanks", "Hedwig", "Fawkes", "Scabbers"], "a": 1}, {"c": "Movies & TV", "q": "Show set in Hawkins, Indiana?", "o": ["Dark", "Stranger Things", "Wednesday", "Severance"], "a": 1}, {"c": "Movies & TV", "q": "Pill color Neo takes in 'The Matrix'?", "o": ["Blue", "Red", "Green", "Silver"], "a": 1}, {"c": "Movies & TV", "q": "Animated film about Día de los Muertos?", "o": ["Coco", "Brave", "Tangled", "Frozen"], "a": 0}, {"c": "Movies & TV", "q": "Director of 'E.T.' and 'Jurassic Park'?", "o": ["Spielberg", "Cameron", "Kubrick", "Nolan"], "a": 0}, {"c": "Movies & TV", "q": "Which studio made 'Shrek'?", "o": ["Pixar", "DreamWorks", "Aardman", "Illumination"], "a": 1}, {"c": "Movies & TV", "q": "Classic sitcom starring Lucy Ricardo?", "o": ["Bewitched", "I Love Lucy", "Cheers", "Frasier"], "a": 1}, {"c": "Movies & TV", "q": "Which superhero wields Mjolnir?", "o": ["Iron Man", "Thor", "Hulk", "Hawkeye"], "a": 1}, {"c": "Movies & TV", "q": "In 'Toy Story', what is the cowboy's name?", "o": ["Buzz", "Woody", "Rex", "Hamm"], "a": 1}, {"c": "Movies & TV", "q": "Which movie features a yellow brick road?", "o": ["Cinderella", "The Wizard of Oz", "Peter Pan", "Alice"], "a": 1}, {"c": "Movies & TV", "q": "What is the name of the lion king in 'The Lion King'?", "o": ["Mufasa", "Simba", "Scar", "Timon"], "a": 1}, {"c": "Movies & TV", "q": "Which TV show has a 'Dunder Mifflin' office?", "o": ["Parks & Rec", "The Office", "30 Rock", "Brooklyn 99"], "a": 1}, {"c": "Movies & TV", "q": "Which film won Best Picture for 1994?", "o": ["Pulp Fiction", "Forrest Gump", "Fargo", "Titanic"], "a": 1}, {"c": "Movies & TV", "q": "Which Pixar film features emotions inside Riley's head?", "o": ["Soul", "Inside Out", "Up", "Cars"], "a": 1}, {"c": "Movies & TV", "q": "Who plays Indiana Jones?", "o": ["Harrison Ford", "Tom Cruise", "Brad Pitt", "Mel Gibson"], "a": 0}, {"c": "Movies & TV", "q": "Which animated dog lives with Bluey?", "o": ["Heeler family", "Scooby", "Snoopy", "Goofy"], "a": 0}, {"c": "Food & Culinary", "q": "Main ingredient in traditional guacamole?", "o": ["Tomato", "Avocado", "Mango", "Cucumber"], "a": 1}, {"c": "Food & Culinary", "q": "Which spice comes from crocus stigmas?", "o": ["Turmeric", "Saffron", "Paprika", "Clove"], "a": 1}, {"c": "Food & Culinary", "q": "Italian dish of rice cooked slowly in broth?", "o": ["Risotto", "Paella", "Polenta", "Couscous"], "a": 0}, {"c": "Food & Culinary", "q": "Which cheese is traditionally on Margherita pizza?", "o": ["Cheddar", "Mozzarella", "Swiss", "Brie"], "a": 1}, {"c": "Food & Culinary", "q": "What gives sourdough bread its tang?", "o": ["Baking soda", "Wild yeast & lactobacilli", "Cream of tartar", "Cornstarch"], "a": 1}, {"c": "Food & Culinary", "q": "Which herb is essential to pesto?", "o": ["Dill", "Basil", "Thyme", "Rosemary"], "a": 1}, {"c": "Food & Culinary", "q": "What is the primary grain in sushi rice?", "o": ["Basmati", "Short-grain rice", "Wild rice", "Arborio"], "a": 1}, {"c": "Food & Culinary", "q": "Which fruit is dried to make raisins?", "o": ["Plum", "Grape", "Fig", "Apricot"], "a": 1}, {"c": "Food & Culinary", "q": "What does 'al dente' mean for pasta?", "o": ["Overcooked", "Firm to the bite", "Deep-fried", "Stuffed"], "a": 1}, {"c": "Food & Culinary", "q": "Which nut is inside a classic macaron?", "o": ["Peanut", "Almond", "Walnut", "Pecan"], "a": 1}, {"c": "Food & Culinary", "q": "What is tofu made from?", "o": ["Soybeans", "Chickpeas", "Oats", "Cashews"], "a": 0}, {"c": "Food & Culinary", "q": "Which beverage is brewed from Camellia sinensis?", "o": ["Coffee", "Tea", "Cocoa", "Mate"], "a": 1}, {"c": "Food & Culinary", "q": "What is the main sweetener in baklava?", "o": ["Maple syrup", "Honey", "Molasses", "Agave"], "a": 1}, {"c": "Food & Culinary", "q": "Which Mexican sauce uses chili & chocolate notes?", "o": ["Salsa verde", "Mole", "Pico", "Queso"], "a": 1}, {"c": "Food & Culinary", "q": "What is 'roux' made of?", "o": ["Butter & flour", "Oil & vinegar", "Cream & sugar", "Eggs & milk"], "a": 0}, {"c": "Food & Culinary", "q": "Which citrus is a cross of pomelo & mandarin?", "o": ["Lime", "Orange", "Grapefruit", "Yuzu"], "a": 1}, {"c": "Food & Culinary", "q": "What cooking method browns food in dry heat?", "o": ["Poaching", "Roasting", "Steaming", "Blanching"], "a": 1}, {"c": "Food & Culinary", "q": "Which spice blends cinnamon, nutmeg, cloves & ginger?", "o": ["Curry", "Pumpkin pie spice", "Za'atar", "Sumac"], "a": 1}, {"c": "Food & Culinary", "q": "What is the main ingredient in hummus?", "o": ["Lentils", "Chickpeas", "Black beans", "Edamame"], "a": 1}, {"c": "Food & Culinary", "q": "Which dessert has ladyfingers & espresso?", "o": ["Flan", "Tiramisu", "Cannoli", "Churros"], "a": 1}, {"c": "Food & Culinary", "q": "What does 'zest' come from?", "o": ["Fruit peel", "Seeds", "Juice", "Stem"], "a": 0}, {"c": "Food & Culinary", "q": "Which oil has a high smoke point for frying?", "o": ["Butter", "Avocado oil", "Walnut oil", "Flax oil"], "a": 1}, {"c": "Food & Culinary", "q": "What is a 'roux' thickener alternative from corn?", "o": ["Cornstarch", "Baking powder", "Yeast", "Gelatin"], "a": 0}, {"c": "Food & Culinary", "q": "Which soup is made from beets in Eastern Europe?", "o": ["Pho", "Borscht", "Miso", "Gumbo"], "a": 1}, {"c": "Food & Culinary", "q": "What is 'clarified butter' also called?", "o": ["Margarin", "Ghee", "Aioli", "Crema"], "a": 1}, {"c": "Sports & Games", "q": "Players on a standard soccer field per side?", "o": ["9", "10", "11", "12"], "a": 2}, {"c": "Sports & Games", "q": "Strikes for a baseball out?", "o": ["2", "3", "4", "5"], "a": 1}, {"c": "Sports & Games", "q": "Points for a standard NFL touchdown?", "o": ["3", "6", "7", "8"], "a": 1}, {"c": "Sports & Games", "q": "Zero score in tennis?", "o": ["15", "30", "40", "Love"], "a": 3}, {"c": "Sports & Games", "q": "Rings on the Olympic flag?", "o": ["4", "5", "6", "7"], "a": 1}, {"c": "Sports & Games", "q": "Most FIFA World Cup titles?", "o": ["Germany", "Argentina", "Brazil", "Italy"], "a": 2}, {"c": "Sports & Games", "q": "Squares on a standard chessboard?", "o": ["36", "64", "72", "81"], "a": 1}, {"c": "Sports & Games", "q": "Two strikes in a row in bowling?", "o": ["Turkey", "Double", "Spare", "Eagle"], "a": 1}, {"c": "Sports & Games", "q": "Sport using a shuttlecock?", "o": ["Squash", "Badminton", "Table Tennis", "Racquetball"], "a": 1}, {"c": "Sports & Games", "q": "Approx. marathon distance in miles?", "o": ["20", "24", "26.2", "30"], "a": 2}, {"c": "Sports & Games", "q": "Fruit traditionally served at Wimbledon?", "o": ["Peaches", "Strawberries", "Blueberries", "Cherries"], "a": 1}, {"c": "Sports & Games", "q": "Points for a 3-point shot in basketball?", "o": ["1", "2", "3", "4"], "a": 2}, {"c": "Sports & Games", "q": "Board game with houses & hotels?", "o": ["Scrabble", "Monopoly", "Clue", "Risk"], "a": 1}, {"c": "Sports & Games", "q": "Cards in one suit of a 52-card deck?", "o": ["10", "12", "13", "16"], "a": 2}, {"c": "Sports & Games", "q": "Tour de France leader jersey color?", "o": ["Green", "Polka Dot", "Yellow", "White"], "a": 2}, {"c": "Sports & Games", "q": "April golf major at Augusta?", "o": ["The Open", "PGA", "The Masters", "U.S. Open"], "a": 2}, {"c": "Sports & Games", "q": "Periods in regulation hockey?", "o": ["2", "3", "4", "5"], "a": 1}, {"c": "Sports & Games", "q": "Martial art meaning 'empty hand'?", "o": ["Judo", "Karate", "Kung Fu", "Aikido"], "a": 1}, {"c": "Sports & Games", "q": "Innings in a standard MLB game?", "o": ["6", "7", "9", "10"], "a": 2}, {"c": "Sports & Games", "q": "Term for ending a chess game?", "o": ["Stalemate", "Checkmate", "Castling", "En passant"], "a": 1}, {"c": "Sports & Games", "q": "How many holes in a standard round of golf?", "o": ["9", "12", "18", "24"], "a": 2}, {"c": "Sports & Games", "q": "Surface of a tennis court at Roland Garros?", "o": ["Grass", "Clay", "Carpet", "Wood"], "a": 1}, {"c": "Sports & Games", "q": "How many players on a volleyball court per team?", "o": ["5", "6", "7", "8"], "a": 1}, {"c": "Sports & Games", "q": "What color card means ejection in soccer?", "o": ["Yellow", "Red", "Blue", "Green"], "a": 1}, {"c": "Sports & Games", "q": "Which sport uses a puck?", "o": ["Lacrosse", "Ice Hockey", "Cricket", "Polo"], "a": 1}, {"c": "Arts & Literature", "q": "Who painted 'The Starry Night'?", "o": ["Monet", "Van Gogh", "Dali", "Rembrandt"], "a": 1}, {"c": "Arts & Literature", "q": "Who wrote 'Romeo and Juliet'?", "o": ["Dickens", "Shakespeare", "Twain", "Austen"], "a": 1}, {"c": "Arts & Literature", "q": "Museum in Paris holding the Mona Lisa?", "o": ["Orsay", "Louvre", "Prado", "Uffizi"], "a": 1}, {"c": "Arts & Literature", "q": "Who sculpted marble 'David' in Florence?", "o": ["Donatello", "Bernini", "Michelangelo", "Caravaggio"], "a": 2}, {"c": "Arts & Literature", "q": "Opening line 'Call me Ishmael' belongs to?", "o": ["Treasure Island", "Moby-Dick", "Hamlet", "Dune"], "a": 1}, {"c": "Arts & Literature", "q": "Primary colors that mix to make purple?", "o": ["Red & yellow", "Red & blue", "Blue & green", "Yellow & white"], "a": 1}, {"c": "Arts & Literature", "q": "Author of 'Pride and Prejudice'?", "o": ["Charlotte Bronte", "Jane Austen", "Mary Shelley", "Louisa May Alcott"], "a": 1}, {"c": "Arts & Literature", "q": "What is a haiku's syllable pattern?", "o": ["5-7-5", "3-5-3", "7-5-7", "4-6-4"], "a": 0}, {"c": "Arts & Literature", "q": "Which artist is famous for melting clocks?", "o": ["Picasso", "Salvador Dali", "Matisse", "Warhol"], "a": 1}, {"c": "Arts & Literature", "q": "What is a story's climax?", "o": ["Title page", "Turning point", "Bibliography", "Appendix"], "a": 1}, {"c": "Arts & Literature", "q": "Who wrote '1984'?", "o": ["Aldous Huxley", "George Orwell", "Ray Bradbury", "H.G. Wells"], "a": 1}, {"c": "Arts & Literature", "q": "Sculptor of 'The Thinker'?", "o": ["Rodin", "Canova", "Brancusi", "Moore"], "a": 0}, {"c": "Arts & Literature", "q": "Which literary device compares using 'like' or 'as'?", "o": ["Metaphor", "Simile", "Irony", "Alliteration"], "a": 1}, {"c": "Arts & Literature", "q": "Who painted 'Girl with a Pearl Earring'?", "o": ["Vermeer", "Rubens", "Titian", "Goya"], "a": 0}, {"c": "Arts & Literature", "q": "What is an autobiography?", "o": ["Biography of a king", "Life story written by oneself", "Dictionary", "Atlas"], "a": 1}, {"c": "Arts & Literature", "q": "Which movement used dots of color (pointillism)?", "o": ["Cubism", "Neo-Impressionism", "Baroque", "Surrealism"], "a": 1}, {"c": "Arts & Literature", "q": "Who wrote 'Little Women'?", "o": ["Jane Austen", "Louisa May Alcott", "Emily Bronte", "Virginia Woolf"], "a": 1}, {"c": "Arts & Literature", "q": "What is a sonnet's traditional line count?", "o": ["10", "14", "18", "20"], "a": 1}, {"c": "Arts & Literature", "q": "Which museum is in New York City's Central Park?", "o": ["The Met", "Smithsonian", "Getty", "Louvre"], "a": 0}, {"c": "Arts & Literature", "q": "Who created Sherlock Holmes?", "o": ["Agatha Christie", "Arthur Conan Doyle", "Edgar Allan Poe", "Mark Twain"], "a": 1}, {"c": "Arts & Literature", "q": "What is a 'prologue'?", "o": ["Ending chapter", "Opening introduction", "Table of contents", "Footnote"], "a": 1}, {"c": "Arts & Literature", "q": "Which medium uses pigment mixed with egg yolk?", "o": ["Oil", "Tempera", "Acrylic", "Pastel"], "a": 1}, {"c": "Arts & Literature", "q": "Who wrote 'The Chronicles of Narnia'?", "o": ["J.R.R. Tolkien", "C.S. Lewis", "Roald Dahl", "CS Forester"], "a": 1}, {"c": "Arts & Literature", "q": "What does 'monochrome' mean?", "o": ["One color palette", "Three-dimensional", "Water-soluble", "Framed in gold"], "a": 0}, {"c": "Arts & Literature", "q": "Which poet wrote 'The Raven'?", "o": ["Robert Frost", "Edgar Allan Poe", "Walt Whitman", "Langston Hughes"], "a": 1}];
 const OS_QUESTIONS = {"science": {"kids": [{"q": "Which animal can sleep standing up and is famous for running fast?", "o": ["Horse", "Penguin", "Koala", "Turtle"], "a": 0}, {"q": "What do bees collect from flowers to make honey?", "o": ["Dew", "Nectar", "Sap", "Pollen dust only"], "a": 1}, {"q": "Which part of a plant grows underground to absorb water?", "o": ["Stem", "Leaf", "Root", "Petal"], "a": 2}, {"q": "What do caterpillars turn into after forming a chrysalis?", "o": ["Beetles", "Butterflies", "Dragonflies", "Spiders"], "a": 1}], "teens": [{"q": "Which planet rotates on its side with an axial tilt near 98 degrees?", "o": ["Uranus", "Mars", "Venus", "Mercury"], "a": 0}, {"q": "What type of bond involves sharing electron pairs between atoms?", "o": ["Ionic bond", "Covalent bond", "Metallic bond", "Hydrogen friction"], "a": 1}, {"q": "Which layer of Earth's atmosphere contains the ozone layer?", "o": ["Troposphere", "Stratosphere", "Thermosphere", "Exosphere"], "a": 1}, {"q": "Which gas do plants release during photosynthesis?", "o": ["Carbon dioxide", "Oxygen", "Argon", "Neon"], "a": 1}], "adults": [{"q": "Which scientist formulated the three laws of planetary motion?", "o": ["Johannes Kepler", "Tycho Brahe", "Edmond Halley", "Christiaan Huygens"], "a": 0}, {"q": "What is the SI unit of electrical resistance?", "o": ["Henry", "Farad", "Ohm", "Tesla"], "a": 2}, {"q": "Which enzyme unwinds the DNA double helix during replication?", "o": ["Ligase", "Helicase", "Polymerase", "Amylase"], "a": 1}, {"q": "What particle has no electric charge and sits in the atomic nucleus?", "o": ["Proton", "Electron", "Neutron", "Positron"], "a": 2}]}, "history": {"kids": [{"q": "What ancient writing system used picture symbols in Egypt?", "o": ["Braille", "Hieroglyphics", "Morse code", "Runes"], "a": 1}, {"q": "Which U.S. holiday remembers people who helped start early colonies?", "o": ["Memorial Day", "Thanksgiving", "Flag Day", "Labor Day"], "a": 1}, {"q": "What did people ride before cars were invented?", "o": ["Subways", "Horses and carriages", "Airplanes", "Elevators"], "a": 1}], "teens": [{"q": "Which ancient trade route connected China with the Mediterranean?", "o": ["Amber Road", "Silk Road", "Spice Trail", "Jade Highway"], "a": 1}, {"q": "In which century did the Renaissance begin in Italy?", "o": ["12th century", "14th century", "17th century", "19th century"], "a": 1}, {"q": "Who was the first African American player to break MLB's color barrier?", "o": ["Hank Aaron", "Jackie Robinson", "Willie Mays", "Satchel Paige"], "a": 1}], "adults": [{"q": "Which 1215 English charter limited the power of the monarch?", "o": ["Bill of Rights", "Magna Carta", "Petition of Right", "Act of Settlement"], "a": 1}, {"q": "Who was the first Emperor of a unified China?", "o": ["Kublai Khan", "Qin Shi Huang", "Wu Zetian", "Emperor Meiji"], "a": 1}, {"q": "Which treaty ended World War I in 1919?", "o": ["Treaty of Ghent", "Treaty of Versailles", "Treaty of Utrecht", "Peace of Westphalia"], "a": 1}]}, "arts": {"kids": [{"q": "Which primary colors mix to make green?", "o": ["Red and blue", "Blue and yellow", "Red and yellow", "Blue and white"], "a": 1}, {"q": "How many strings does a standard violin have?", "o": ["4", "5", "6", "8"], "a": 0}, {"q": "What tool do painters use to hold mixed paint?", "o": ["Palette", "Anvil", "Compass", "Trowel"], "a": 0}], "teens": [{"q": "Which composer wrote 'The Four Seasons'?", "o": ["Antonio Vivaldi", "Franz Liszt", "Igor Stravinsky", "Claude Debussy"], "a": 0}, {"q": "In literature, what is a story's turning point called?", "o": ["Exposition", "Climax", "Prologue", "Foreshadowing"], "a": 1}, {"q": "Which museum in Paris holds the Mona Lisa?", "o": ["Orsay", "Louvre", "Prado", "Uffizi"], "a": 1}], "adults": [{"q": "Which architectural movement is Frank Lloyd Wright's Fallingwater linked to?", "o": ["Brutalism", "Organic architecture", "Rococo", "Neoclassicism"], "a": 1}, {"q": "Who sculpted the marble statue 'David' in Florence?", "o": ["Donatello", "Bernini", "Michelangelo", "Caravaggio"], "a": 2}, {"q": "Which novel begins with 'Call me Ishmael'?", "o": ["Treasure Island", "Moby-Dick", "The Tempest", "Dracula"], "a": 1}]}, "sports": {"kids": [{"q": "In soccer, which player can use their hands inside the penalty box?", "o": ["Striker", "Goalkeeper", "Defender", "Winger"], "a": 1}, {"q": "How many pins are set up in standard ten-pin bowling?", "o": ["8", "9", "10", "12"], "a": 2}, {"q": "What color is a standard basketball?", "o": ["Blue", "Orange", "White", "Green"], "a": 1}], "teens": [{"q": "Which Grand Slam tennis tournament is played on clay courts?", "o": ["Wimbledon", "French Open", "US Open", "Australian Open"], "a": 1}, {"q": "In volleyball, what is the max number of hits before sending the ball over?", "o": ["2", "3", "4", "5"], "a": 1}, {"q": "How many players are on the court at once for one basketball team?", "o": ["4", "5", "6", "7"], "a": 1}], "adults": [{"q": "Which boxer famously fought in the 1974 'Rumble in the Jungle'?", "o": ["Joe Frazier", "Muhammad Ali", "Larry Holmes", "Sonny Liston"], "a": 1}, {"q": "In curling, what are the granite projectiles called?", "o": ["Pucks", "Stones", "Discs", "Bowls"], "a": 1}, {"q": "Which nation won the first modern Olympic marathon in 1896?", "o": ["France", "Greece", "United States", "Italy"], "a": 1}]}, "pop": {"kids": [{"q": "Which studio released 'Toy Story' in 1995?", "o": ["Pixar", "Aardman", "Laika", "Blue Sky"], "a": 0}, {"q": "What color is Sonic the Hedgehog?", "o": ["Red", "Blue", "Green", "Yellow"], "a": 1}, {"q": "What is SpongeBob SquarePants' pet snail named?", "o": ["Shelly", "Gary", "Larry", "Barnacle"], "a": 1}], "teens": [{"q": "Which fictional school do students attend in 'Percy Jackson'?", "o": ["Camp Half-Blood", "Beacon Hills", "Sunnydale", "Hill Valley"], "a": 0}, {"q": "Which video game series features Princess Zelda and Hyrule?", "o": ["Metroid", "The Legend of Zelda", "Kirby", "Splatoon"], "a": 1}, {"q": "Which animated film features the song 'We Don't Talk About Bruno'?", "o": ["Coco", "Encanto", "Brave", "Frozen"], "a": 1}], "adults": [{"q": "Who directed the 1975 thriller 'Jaws'?", "o": ["George Lucas", "Steven Spielberg", "Martin Scorsese", "Francis Ford Coppola"], "a": 1}, {"q": "Which Motown group recorded 'My Girl' in 1964?", "o": ["The Temptations", "The Four Tops", "The Miracles", "The Spinners"], "a": 0}, {"q": "Which sitcom starred Jerry Seinfeld as a fictionalized version of himself?", "o": ["Cheers", "Seinfeld", "Frasier", "Taxi"], "a": 1}]}, "world": {"kids": [{"q": "Which continent has the fewest permanent human residents?", "o": ["Australia", "Antarctica", "Europe", "South America"], "a": 1}, {"q": "What is the name of the imaginary line around the middle of Earth?", "o": ["Prime Meridian", "Equator", "Tropic of Cancer", "Arctic Circle"], "a": 1}, {"q": "Which direction is opposite to North?", "o": ["East", "West", "South", "Up"], "a": 2}], "teens": [{"q": "Which European country is famous for fjords?", "o": ["Portugal", "Norway", "Hungary", "Ireland"], "a": 1}, {"q": "What is the capital city of Canada?", "o": ["Toronto", "Vancouver", "Ottawa", "Montreal"], "a": 2}, {"q": "Which U.S. state is made up entirely of islands?", "o": ["Alaska", "Hawaii", "Rhode Island", "Maine"], "a": 1}], "adults": [{"q": "Which canal connects the Mediterranean Sea to the Red Sea?", "o": ["Panama Canal", "Suez Canal", "Kiel Canal", "Corinth Canal"], "a": 1}, {"q": "Which African nation is completely landlocked inside South Africa?", "o": ["Eswatini", "Lesotho", "Botswana", "Malawi"], "a": 1}, {"q": "What is the capital city of New Zealand?", "o": ["Auckland", "Wellington", "Christchurch", "Hamilton"], "a": 1}]}};
 const GAMES = ["feud","fast","wheel","trivia","outsmarted","clue"];
 const GAME_NAMES = {feud:"Family Feud", fast:"Fast Money", wheel:"Wheel of Fortune", trivia:"Ultimate Trivia", outsmarted:"Outsmarted!", clue:"Clue Manor"};
@@ -511,7 +530,7 @@ const OS_CATS = [
   {id:"world",label:"Geography & World",cls:"c-world"}
 ];
 
-const STORAGE_KEY = "gns_v8_wheel_turns_rules";
+const STORAGE_KEY = "gns_v14_kahoot_qr_podium";
 function blankScores() { return {feud:0, fast:0, wheel:0, trivia:0, outsmarted:0}; }
 function blankTeams() {
   return Array.from({length:8},()=>({
@@ -525,7 +544,7 @@ let state = {
   tick5:true, soundOn:true, osGoal:6, teams:blankTeams()
 };
 try {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem("gns_v8_wheel_turns_rules") || "null");
   if (saved && Array.isArray(saved.teams) && saved.teams.length >= 6) state = Object.assign(state, saved);
 } catch(e) {}
 function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {} }
@@ -549,6 +568,15 @@ function sfxBuzzer(){ playTone(196,0.22,'sawtooth',0.08,0,900); playTone(155.56,
 function sfxWin(){ [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>playTone(f,0.38,'triangle',0.13,i*0.075,5400)); }
 function sfxTick5(){ if(!state.tick5) return; playTone(1480,0.06,'sine',0.07,0,5500); }
 function sfxDiceRoll(){ [0,0.06,0.12,0.19].forEach((d,i)=>playTone(620+i*140,0.045,'triangle',0.09,d,3800)); }
+
+// HEADER CONTROLS
+function toggleTick5(){ state.tick5 = !state.tick5; saveState(); renderAllTeamUI(); }
+function toggleSound(){ state.soundOn = !state.soundOn; saveState(); renderAllTeamUI(); }
+function toggleFullscreen(){
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
+  else document.exitFullscreen?.().catch(()=>{});
+}
+
 // TIMERS
 const timers = {
   feud:{preset:45,left:45,running:false,id:null,autoReset:true},
@@ -625,7 +653,6 @@ function renderAllTeamUI() {
   const curTeam=state.teams[state.activeTeam], curPi=curTeam.playerTurn%curTeam.players.length;
   document.getElementById('active-turn-label').textContent=`${teamDisplayName(state.activeTeam)} — ${playerDisplayName(state.activeTeam,curPi)}`;
 
-  // Lineup strip for active team
   const strip=document.getElementById('lineup-strip');
   strip.innerHTML=`<span class="pill">${teamDisplayName(state.activeTeam)} Lineup:</span>` + curTeam.players.map((pl,i)=>
     `<span class="lineup-chip ${i===curPi?'now':''}">${i===curPi?'▶ ':''}${playerDisplayName(state.activeTeam,i)}</span>`
@@ -697,25 +724,12 @@ function removePlayer(t,pi){ const tm=state.teams[t]; if(tm.players.length<=2) r
 
 // KID-FRIENDLY RULES
 const RULES_MAP = {
-  feud: `
-    <div class="rules-step"><h4>1. Pick Teams &amp; Lineup</h4><p>Each team has players in order (Player 1, Player 2, and so on). The green highlight shows whose turn it is right now.</p></div>
-    <div class="rules-step"><h4>2. Answer the Survey</h4><p>The host reads the question and starts the timer. Tap a board tile when someone guesses a top answer to add points to the <strong>POT</strong>. After each answer, the turn automatically moves to the next player.</p></div>
-    <div class="rules-step"><h4>3. Three Strikes Switches Teams</h4><p>If a team gets 3 wrong answers (<strong>❌ STRIKE!</strong>), the game automatically switches to the next team and syncs <em>Award Pot to</em> to that team so you don't award the wrong side.</p></div>
-    <div class="rules-step"><h4>4. Winning the Round</h4><p>When a team does a <strong>Clean Sweep</strong> or you click <strong>Award Pot &amp; Next Round</strong>, the points are saved and the board automatically moves to the next round.</p></div>`,
-  fast: `
-    <div class="rules-step"><h4>1. Beat the Clock</h4><p>Set your countdown timer (like 20 seconds), click <strong>▶ Start</strong>, and read each quick-fire question out loud.</p></div>
-    <div class="rules-step"><h4>2. Score &amp; Move On</h4><p>Type the points for good answers, click <strong>Add Points &amp; Next</strong>, and the lineup advances to the next player.</p></div>`,
-  wheel: `
-    <div class="rules-step"><h4>1. Spin the Wheel</h4><p>Click <strong>🎡 Spin Wheel</strong> to land on cash wedges (<strong>$500</strong> to <strong>$2,500</strong>) or special spaces:</p>
-    <ul style="margin-left:18px;margin-top:4px;"><li><strong>BANKRUPT:</strong> Resets the current round $ pot to 0 and passes the turn.</li><li><strong>FREE SPIN:</strong> Adds a Free Spin token so you can keep your turn after a miss.</li><li><strong>LOSE A TURN:</strong> Passes the turn to the next team/player.</li></ul></div>
-    <div class="rules-step"><h4>2. Guess Letters &amp; Solve</h4><p>Tap letters on the board. Matching letters multiply your spin value into the round pot. Type the full answer in <strong>Solve Puzzle</strong> and click <strong>✅ Submit Solve</strong> (or press Enter) to verify and bank your round pot!</p></div>`,
-  trivia: `
-    <div class="rules-step"><h4>1. No-Repeat Deck</h4><p>Every question in Ultimate Trivia is shuffled in a no-repeat deck—separate from Family Feud, Fast Money, and Outsmarted!</p></div>
-    <div class="rules-step"><h4>2. Answer &amp; Advance</h4><p>Pick A, B, C, or D before the timer runs out. Award <strong>+250 Points &amp; Next</strong> to keep the game moving.</p></div>`,
+  feud: `<div class="rules-step"><h4>1. Pick Teams &amp; Lineup</h4><p>Each team has players in order (Player 1, Player 2, and so on). The green highlight shows whose turn it is right now.</p></div><div class="rules-step"><h4>2. Answer the Survey</h4><p>The host reads the question and starts the timer. Tap a board tile when someone guesses a top answer to add points to the <strong>POT</strong>. After each answer, the turn automatically moves to the next player.</p></div><div class="rules-step"><h4>3. Three Strikes Switches Teams</h4><p>If a team gets 3 wrong answers (<strong>❌ STRIKE!</strong>), the game automatically switches to the next team and syncs <em>Award Pot to</em> to that team.</p></div><div class="rules-step"><h4>4. Winning the Round</h4><p>When a team does a <strong>Clean Sweep</strong> or you click <strong>Award Pot &amp; Next Round</strong>, the points are saved and the board automatically moves to the next round.</p></div>`,
+  fast: `<div class="rules-step"><h4>1. Beat the Clock</h4><p>Set your countdown timer (like 20 seconds), click <strong>▶ Start</strong>, and read each quick-fire question out loud.</p></div><div class="rules-step"><h4>2. Score &amp; Move On</h4><p>Type the points for good answers, click <strong>Add Points &amp; Next</strong>, and the lineup advances to the next player.</p></div>`,
+  wheel: `<div class="rules-step"><h4>1. Spin the Wheel</h4><p>Click <strong>🎡 Spin Wheel</strong> to land on cash wedges (<strong>$500</strong> to <strong>$5,000</strong>) or special spaces: <strong>BANKRUPT</strong>, <strong>FREE SPIN</strong>, or <strong>LOSE A TURN</strong>.</p></div><div class="rules-step"><h4>2. Guess Letters &amp; Solve</h4><p>Tap letters on the board. Type the full answer in <strong>Solve Puzzle</strong> and click <strong>✅ Submit Solve</strong> (or press Enter) to verify and bank your round pot!</p></div>`,
+  trivia: `<div class="rules-step"><h4>1. No-Repeat Deck</h4><p>Every question in Ultimate Trivia is shuffled in a 300-question no-repeat deck.</p></div><div class="rules-step"><h4>2. Answer &amp; Advance</h4><p>Pick A, B, C, or D before the timer runs out. Award <strong>+250 Points &amp; Next</strong> or use Kahoot QR/Live Sync for phones.</p></div>`,
   clue: `<div class="rules-step"><h4>1. Teams &amp; Host PIN</h4><p>Split 8–10 guests into 2–5 detective teams. The host sets a PIN (default <strong>1234</strong>) to lock the sealed envelope and dealt card ledger off-screen.</p></div><div class="rules-step"><h4>2. Roll &amp; Suggest</h4><p>Roll the magnifying-glass dice to move, then make a <strong>Suggestion</strong>. Host checks the card ledger privately and confirms matches.</p></div><div class="rules-step"><h4>3. Final Accusation</h4><p>Correctly solve Suspect + Weapon + Room for <strong>+1,000 pts</strong>. A wrong accusation eliminates that team from final accusations.</p></div>`,
-  outsmarted: `
-    <div class="rules-step"><h4>1. Spin &amp; Match the Age</h4><p>Pick <strong>Kids</strong>, <strong>Teens / Family</strong>, or <strong>Adults</strong>, spin a category, and answer before the timer ends.</p></div>
-    <div class="rules-step"><h4>2. Collect IQ Rings</h4><p>Tap colored IQ rings on a team's card (or click <strong>Award Ring +150</strong>). Collect <strong>6 rings</strong> (or <strong>3</strong> in quick mode) to unlock the Final Round!</p></div>`
+  outsmarted: `<div class="rules-step"><h4>1. Spin &amp; Match the Age</h4><p>Pick <strong>Kids</strong>, <strong>Teens / Family</strong>, or <strong>Adults</strong>, spin a category, and answer before the timer ends.</p></div><div class="rules-step"><h4>2. Collect IQ Rings</h4><p>Tap colored IQ rings on a team's card (or click <strong>Award Ring +150</strong>). Collect <strong>6 rings</strong> (or <strong>3</strong> in quick mode) to unlock the Final Round!</p></div>`
 };
 function openRules(k){ document.getElementById('rules-title').textContent=`📖 ${GAME_NAMES[k]||'Game Night'} — Kid-Friendly Rules`; document.getElementById('rules-body').innerHTML=RULES_MAP[k]||RULES_MAP.feud; document.getElementById('rules-modal').classList.add('open'); }
 function closeRules(){ document.getElementById('rules-modal').classList.remove('open'); }
@@ -745,9 +759,7 @@ function renderFeud(){
       document.getElementById('feud-bank').textContent=feudPot;
       sfxDingDing();
       advancePlayerTurn(false);
-      if (feudRevealedCount === r.a.length) {
-        setTimeout(()=>{ awardFeud(true); }, 950);
-      }
+      if (feudRevealedCount === r.a.length) setTimeout(()=>awardFeud(true), 950);
     };
     b.appendChild(t);
   });
@@ -759,11 +771,8 @@ function triggerStrike(){
   sfxBuzzer();
   const ov=document.getElementById('strike-overlay'); ov.classList.add('show'); setTimeout(()=>ov.classList.remove('show'),650);
   if(feudStrikes<3){ feudStrikes++; document.getElementById(`st-${feudStrikes}`).classList.add('active'); }
-  if(feudStrikes>=3){
-    setTimeout(()=>{ switchFeudTeam(); }, 700);
-  } else {
-    advancePlayerTurn(false);
-  }
+  if(feudStrikes>=3) setTimeout(()=>switchFeudTeam(), 700);
+  else advancePlayerTurn(false);
 }
 function awardFeud(autoNext=false){
   const val=document.getElementById('feud-award-sel').value;
@@ -775,7 +784,7 @@ function nextFeud(){ feudPos++; state.activeTeam=(state.activeTeam+1)%state.team
 function prevFeud(){ feudPos=Math.max(0,feudPos-1); renderFeud(); autoResetIfEnabled('feud'); }
 function drawRandomFeud(){ const list=activeFeudList(); feudPos=Math.floor(Math.random()*list.length); renderFeud(); autoResetIfEnabled('feud'); sfxDingDing(); }
 
-// FAST MONEY (no-repeat queue)
+// FAST MONEY
 let fastOrder=[], fastPos=0;
 function buildFastDeck(){ fastOrder=FAST_MONEY.map((_,i)=>i); for(let i=fastOrder.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [fastOrder[i],fastOrder[j]]=[fastOrder[j],fastOrder[i]]; } fastPos=0; }
 function renderFast(){ if(!fastOrder.length) buildFastDeck(); document.getElementById('fast-q').textContent=FAST_MONEY[fastOrder[fastPos%fastOrder.length]]; }
@@ -784,7 +793,7 @@ function nextFast(){ if(!fastOrder.length) buildFastDeck(); fastPos=(fastPos+1)%
 function prevFast(){ if(!fastOrder.length) buildFastDeck(); fastPos=(fastPos-1+fastOrder.length)%fastOrder.length; renderFast(); autoResetIfEnabled('fast'); }
 function drawRandomFast(){ nextFast(); sfxDingDing(); }
 
-// WHEEL OF FORTUNE (Gameshow-Accurate Pointer Math, Vowels, Round Pot & Bank)
+// WHEEL OF FORTUNE
 const WHEEL_WEDGES = [{"label": "$600", "val": 600, "kind": "cash", "color": "#2563eb"}, {"label": "$850", "val": 850, "kind": "cash", "color": "#0d9488"}, {"label": "PRIZE: CRUISE", "val": 1500, "kind": "prize", "prizeName": "Caribbean Cruise", "color": "#0284c7"}, {"label": "$700", "val": 700, "kind": "cash", "color": "#4f46e5"}, {"label": "BANKRUPT", "val": "BANKRUPT", "kind": "bankrupt", "color": "#0f172a"}, {"label": "$5,000", "val": 5000, "kind": "cash", "color": "#eab308"}, {"label": "BANKRUPT", "val": "BANKRUPT", "kind": "bankrupt", "color": "#0f172a"}, {"label": "$900", "val": 900, "kind": "cash", "color": "#16a34a"}, {"label": "FREE SPIN", "val": "FREESPIN", "kind": "freespin", "color": "#7c3aed"}, {"label": "$1,250", "val": 1250, "kind": "cash", "color": "#d97706"}, {"label": "PRIZE: SPA", "val": 1200, "kind": "prize", "prizeName": "Weekend Spa Getaway", "color": "#db2777"}, {"label": "LOSE TURN", "val": "LOSE", "kind": "lose", "color": "#dc2626"}, {"label": "$2,500", "val": 2500, "kind": "cash", "color": "#be185d"}, {"label": "$500", "val": 500, "kind": "cash", "color": "#1d4ed8"}, {"label": "PRIZE: TECH", "val": 1000, "kind": "prize", "prizeName": "Home Theater Bundle", "color": "#059669"}, {"label": "$1,500", "val": 1500, "kind": "cash", "color": "#b45309"}];
 const VOWELS = new Set(["A","E","I","O","U"]);
 let wheelAngle=0, wofIdx=0, wofGuessed=new Set(), wofPot=0, spinVal=0, wheelSpinning=false, wofPhase="spin", wofRoundPrizes=[];
@@ -802,12 +811,9 @@ function drawWheelCanvas(){
     ctx.fillText(w.label, r-10, 4); ctx.restore();
   });
 }
-
 function updateWofPrizesBadge(){ const el=document.getElementById('wof-prize-pill'); if(el) el.textContent = wofRoundPrizes.length ? `Prizes: ${wofRoundPrizes.join(', ')}` : 'Prizes: None'; }
 function updateWofHud(){
-  const bankEl=document.getElementById('wof-bank');
-  const spinEl=document.getElementById('wof-spin-val');
-  const modeEl=document.getElementById('wof-mode-pill');
+  const bankEl=document.getElementById('wof-bank'), spinEl=document.getElementById('wof-spin-val'), modeEl=document.getElementById('wof-mode-pill');
   if(bankEl) bankEl.textContent=wofPot.toLocaleString();
   if(spinEl) spinEl.textContent=spinVal>0?`$${spinVal.toLocaleString()}`:'$0';
   if(modeEl){
@@ -816,32 +822,22 @@ function updateWofHud(){
     else modeEl.textContent='Action: Spin Wheel';
   }
 }
-
 function spinWheel(){
   if(wheelSpinning) return;
   wheelSpinning=true;
-  const n=WHEEL_WEDGES.length;
-  const sliceDeg=360/n;
-  const idx=Math.floor(Math.random()*n);
-  // Wedge i is centered at i*sliceDeg clockwise from top pointer.
-  // Rotating clockwise by targetMod places wedge i directly under top pointer.
-  const currentMod=((wheelAngle%360)+360)%360;
-  const targetMod=(360 - (idx*sliceDeg))%360;
-  let delta=(targetMod - currentMod + 360)%360;
-  if(delta < 45) delta += 360;
+  const n=WHEEL_WEDGES.length, sliceDeg=360/n, idx=Math.floor(Math.random()*n);
+  const currentMod=((wheelAngle%360)+360)%360, targetMod=(360 - (idx*sliceDeg))%360;
+  let delta=(targetMod - currentMod + 360)%360; if(delta < 45) delta += 360;
   const jitter=(Math.random()*(sliceDeg*0.5)) - (sliceDeg*0.25);
   wheelAngle += 5*360 + delta + jitter;
-
   const canvas=document.getElementById('wof-wheel-canvas');
   canvas.style.transform=`rotate(${wheelAngle}deg)`;
   document.getElementById('wof-status').textContent='Spinning...';
   sfxDingDing();
-
   setTimeout(()=>{
     const finalMod=((wheelAngle%360)+360)%360;
     const landedIdx=Math.round(((360 - finalMod)%360)/sliceDeg)%n;
-    const w=WHEEL_WEDGES[landedIdx];
-    const tm=state.teams[state.activeTeam];
+    const w=WHEEL_WEDGES[landedIdx], tm=state.teams[state.activeTeam];
     if(w.kind==='bankrupt'){
       wofPot=0; wofRoundPrizes=[]; spinVal=0; wofPhase='spin';
       document.getElementById('wof-status').textContent=`BANKRUPT! ${teamDisplayName(state.activeTeam)} lost the round pot & prizes.`;
@@ -864,30 +860,21 @@ function spinWheel(){
       document.getElementById('wof-status').textContent=`Landed on ${w.label}! Pick a consonant.`;
       sfxDingDing();
     }
-    updateWofPrizesBadge();
-    updateWofHud();
-    wheelSpinning=false;
+    updateWofPrizesBadge(); updateWofHud(); wheelSpinning=false;
   }, 3250);
 }
-
 function toggleVowelMode(){
   if(wheelSpinning) return;
-  if(wofPot < 250){
-    document.getElementById('wof-status').textContent='Need at least $250 in your round pot to buy a vowel!';
-    sfxBuzzer(); return;
-  }
+  if(wofPot < 250){ document.getElementById('wof-status').textContent='Need at least $250 in your round pot to buy a vowel!'; sfxBuzzer(); return; }
   wofPhase = (wofPhase==='vowel') ? 'consonant' : 'vowel';
-  document.getElementById('wof-status').textContent = wofPhase==='vowel'
-    ? 'Vowel mode active: click A, E, I, O, or U for $250.'
-    : 'Back to consonant mode.';
+  document.getElementById('wof-status').textContent = wofPhase==='vowel' ? 'Vowel mode active: click A, E, I, O, or U for $250.' : 'Back to consonant mode.';
   updateWofHud();
 }
-
 function renderWof(){
-  const p=WOF_ALL[wofIdx]; wofGuessed=new Set(); wofPot=0; wofRoundPrizes=[]; spinVal=0; wofPhase='spin'; updateWofPrizesBadge(); const si=document.getElementById('wof-solve-input'); if(si) si.value='';
+  const p=WOF_ALL[wofIdx]; wofGuessed=new Set(); wofPot=0; wofRoundPrizes=[]; spinVal=0; wofPhase='spin'; updateWofPrizesBadge();
+  const si=document.getElementById('wof-solve-input'); if(si) si.value='';
   document.getElementById('wof-cat').textContent=p.c; document.getElementById('wof-diff').textContent=p.d;
-  updateWofHud();
-  renderWofBoardOnly();
+  updateWofHud(); renderWofBoardOnly();
   const kb=document.getElementById('wof-kb'); kb.innerHTML='';
   for(let c=65;c<=90;c++){
     const ch=String.fromCharCode(c), btn=document.createElement('button');
@@ -896,77 +883,48 @@ function renderWof(){
       if(wheelSpinning || wofGuessed.has(ch)) return;
       const isVowel=VOWELS.has(ch);
       if(isVowel){
-        if(wofPot < 250){
-          document.getElementById('wof-status').textContent='Need $250 in your round pot to buy a vowel!';
-          sfxBuzzer(); return;
-        }
+        if(wofPot < 250){ document.getElementById('wof-status').textContent='Need $250 in your round pot to buy a vowel!'; sfxBuzzer(); return; }
         wofPot -= 250;
       } else if(wofPhase !== 'consonant' || spinVal <= 0){
-        document.getElementById('wof-status').textContent='Spin the wheel first before calling a consonant!';
-        sfxBuzzer(); return;
+        document.getElementById('wof-status').textContent='Spin the wheel first before calling a consonant!'; sfxBuzzer(); return;
       }
-
       wofGuessed.add(ch); btn.disabled=true;
       const cnt=[...p.t].filter(x=>x===ch).length;
       if(cnt>0){
         btn.classList.add('hit');
-        if(!isVowel){
-          const earned=cnt*spinVal;
-          wofPot += earned;
-          document.getElementById('wof-status').textContent=`Found ${cnt} "${ch}"! +$${earned.toLocaleString()} added to round pot. Spin again or buy a vowel.`;
-        } else {
-          document.getElementById('wof-status').textContent=`Found ${cnt} "${ch}"! Spin again to keep building your pot.`;
-        }
+        if(!isVowel){ const earned=cnt*spinVal; wofPot+=earned; document.getElementById('wof-status').textContent=`Found ${cnt} "${ch}"! +$${earned.toLocaleString()} added to round pot.`; }
+        else { document.getElementById('wof-status').textContent=`Found ${cnt} "${ch}"! Spin again to keep building your pot.`; }
         wofPhase='spin'; spinVal=0; sfxDingDing();
       } else {
         btn.classList.add('miss'); sfxBuzzer();
         const tm=state.teams[state.activeTeam];
-        if((tm.freeSpins||0)>0){
-          tm.freeSpins--; saveState(); wofPhase='spin'; spinVal=0;
-          document.getElementById('wof-status').textContent=`No "${ch}" — used a FREE SPIN to keep your turn!`;
-          renderAllTeamUI();
-        } else {
-          wofPhase='spin'; spinVal=0;
-          document.getElementById('wof-status').textContent=`No "${ch}" — turn passes to next team.`;
-          advancePlayerTurn(true);
-        }
+        if((tm.freeSpins||0)>0){ tm.freeSpins--; saveState(); wofPhase='spin'; spinVal=0; document.getElementById('wof-status').textContent=`No "${ch}" — used a FREE SPIN to keep your turn!`; renderAllTeamUI(); }
+        else { wofPhase='spin'; spinVal=0; document.getElementById('wof-status').textContent=`No "${ch}" — turn passes to next team.`; advancePlayerTurn(true); }
       }
-      updateWofHud();
-      renderWofBoardOnly();
+      updateWofHud(); renderWofBoardOnly();
     };
     kb.appendChild(btn);
   }
 }
-
 function renderWofBoardOnly(){
   const p=WOF_ALL[wofIdx], b=document.getElementById('wof-board'); b.innerHTML='';
   p.t.split(' ').forEach(w=>{
     const wd=document.createElement('div'); wd.className='wof-word';
     for(const ch of w){
-      const t=document.createElement('div');
-      t.className='wof-tile'+(!wofGuessed.has(ch)?' hidden':'');
-      t.textContent=ch; wd.appendChild(t);
+      const t=document.createElement('div'); t.className='wof-tile'+(!wofGuessed.has(ch)?' hidden':''); t.textContent=ch; wd.appendChild(t);
     }
     b.appendChild(wd);
   });
 }
-function normalizePuzzleText(str){
-  return (str || '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim();
-}
-function revealAllPuzzleLetters(){
-  for(const ch of WOF_ALL[wofIdx].t) if(/[A-Z]/.test(ch)) wofGuessed.add(ch);
-  renderWofBoardOnly();
-}
+function normalizePuzzleText(str){ return (str || '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim(); }
+function revealAllPuzzleLetters(){ for(const ch of WOF_ALL[wofIdx].t) if(/[A-Z]/.test(ch)) wofGuessed.add(ch); renderWofBoardOnly(); }
+function solveAndBankWof(){ submitWofSolve(); }
 function submitWofSolve(){
   if(wheelSpinning) return;
   const inp = document.getElementById('wof-solve-input');
   const guess = normalizePuzzleText(inp ? inp.value : '');
   const target = normalizePuzzleText(WOF_ALL[wofIdx].t);
-  if(!guess){
-    document.getElementById('wof-status').textContent = 'Type the full puzzle answer first to solve!';
-    sfxBuzzer();
-    return;
-  }
+  if(!guess){ document.getElementById('wof-status').textContent = 'Type the full puzzle answer first to solve!'; sfxBuzzer(); return; }
   if(guess === target){
     revealAllPuzzleLetters();
     const payout = Math.max(wofPot, 1000);
@@ -974,20 +932,14 @@ function submitWofSolve(){
     document.getElementById('wof-status').textContent = `CORRECT! Solved "${WOF_ALL[wofIdx].t}" and banked $${payout.toLocaleString()}!`;
     wofPot = 0; wofRoundPrizes = []; spinVal = 0; wofPhase = 'spin'; updateWofPrizesBadge();
     if(inp) inp.value = '';
-    updateWofHud();
-    sfxWin();
+    updateWofHud(); sfxWin();
     setTimeout(()=>nextWof(), 1400);
   } else {
     sfxBuzzer();
     const tm = state.teams[state.activeTeam];
     spinVal = 0; wofPhase = 'spin';
-    if((tm.freeSpins||0) > 0){
-      tm.freeSpins--; saveState(); renderAllTeamUI();
-      document.getElementById('wof-status').textContent = `Not quite — used a FREE SPIN to keep your turn! Try again.`;
-    } else {
-      document.getElementById('wof-status').textContent = `Incorrect solve! Turn passes to the next team.`;
-      advancePlayerTurn(true);
-    }
+    if((tm.freeSpins||0) > 0){ tm.freeSpins--; saveState(); renderAllTeamUI(); document.getElementById('wof-status').textContent = 'Not quite — used a FREE SPIN to keep your turn! Try again.'; }
+    else { document.getElementById('wof-status').textContent = 'Incorrect solve! Turn passes to the next team.'; advancePlayerTurn(true); }
     updateWofHud();
   }
 }
@@ -995,7 +947,7 @@ function nextWof(){ wofIdx=(wofIdx+1)%WOF_ALL.length; renderWof(); autoResetIfEn
 function prevWof(){ wofIdx=(wofIdx-1+WOF_ALL.length)%WOF_ALL.length; renderWof(); autoResetIfEnabled('wheel'); }
 function drawRandomWof(){ wofIdx=Math.floor(Math.random()*WOF_ALL.length); renderWof(); autoResetIfEnabled('wheel'); sfxDingDing(); }
 
-// TRIVIA (no-repeat deck)
+// TRIVIA
 let triviaDeck=[], triviaDeckPos=0, triviaHistory=[];
 function buildTriviaDeck(catFilter){ const pool=(!catFilter||catFilter==='ALL')?TRIVIA_BANK.slice():TRIVIA_BANK.filter(x=>x.c===catFilter); const idx=pool.map((_,i)=>i); for(let i=idx.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [idx[i],idx[j]]=[idx[j],idx[i]]; } triviaDeck=idx.map(i=>pool[i]); triviaDeckPos=0; triviaHistory=[]; }
 function getTriviaCategoryFilter(){ const s=document.getElementById('trivia-cat-filter'); return s?s.value:'ALL'; }
@@ -1007,7 +959,7 @@ function nextTrivia(){ if(!triviaDeck.length) buildTriviaDeck(getTriviaCategoryF
 function prevTrivia(){ if(triviaHistory.length){ triviaDeckPos=triviaHistory.pop(); renderTrivia(); autoResetIfEnabled('trivia'); } }
 function drawRandomTrivia(){ nextTrivia(); }
 
-// OUTSMARTED (no-repeat per category+difficulty)
+// OUTSMARTED
 let osCat="science", osQ=null, osUsed5050=false, osSeen={};
 function toggleOutsmartedGoal(){ state.osGoal=state.osGoal===6?3:6; document.getElementById('os-mode-btn').textContent=`Goal: ${state.osGoal} Rings`; saveState(); renderOutsmartedRings(); }
 function selectOutsmartedCategory(cat){ osCat=cat; document.getElementById('os-cat-sel').value=cat; const info=OS_CATS.find(c=>c.id===cat)||OS_CATS[0]; document.getElementById('os-cat-pill').textContent=info.label; drawOutsmartedQuestion(); }
@@ -1066,7 +1018,7 @@ drawWheelCanvas(); renderWof();
 buildTriviaDeck('ALL'); renderTrivia();
 selectOutsmartedCategory('science');
 
-// TEAM CLUE HOST-CONSOLE MODE (PIN Envelope, Auto-Lock, Team Hands, Elimination)
+// TEAM CLUE HOST-CONSOLE MODE
 const CLUE_SUSPECTS = [
   {name:"Miss Scarlet",color:"#dc2626"},{name:"Col. Mustard",color:"#eab308"},{name:"Mrs. White",color:"#e2e8f0"},
   {name:"Mr. Green",color:"#16a34a"},{name:"Mrs. Peacock",color:"#2563eb"},{name:"Prof. Plum",color:"#7c3aed"},
@@ -1079,14 +1031,8 @@ let clueTeamCount = 4, clueEliminated = new Set(), clueHands = [];
 let clueHostPin = localStorage.getItem('fgn_clue_pin') || '1234';
 let clueHostUnlocked = false, clueAutoLockTimer = null;
 
-function portraitSvg(color){
-  return `<svg width="26" height="26" viewBox="0 0 28 28" style="border-radius:50%;background:${color};flex-shrink:0;"><circle cx="14" cy="10" r="5" fill="#fff"/><path d="M5 25c0-5 4-8 9-8s9 3 9 8" fill="#fff"/></svg>`;
-}
-function shuffleArr(arr){
-  const a = arr.slice();
-  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
-  return a;
-}
+function portraitSvg(color){ return `<svg width="26" height="26" viewBox="0 0 28 28" style="border-radius:50%;background:${color};flex-shrink:0;"><circle cx="14" cy="10" r="5" fill="#fff"/><path d="M5 25c0-5 4-8 9-8s9 3 9 8" fill="#fff"/></svg>`; }
+function shuffleArr(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function dealClueHands(){
   if(!clueHostUnlocked){ alert('Unlock Host Console first.'); return; }
   const deck = shuffleArr([
@@ -1096,85 +1042,39 @@ function dealClueHands(){
   ]);
   clueHands = Array.from({length:clueTeamCount}, ()=>[]);
   deck.forEach((card,idx)=> clueHands[idx % clueTeamCount].push(card));
-  renderClueHostConsole();
-  sfxDingDing();
+  renderClueHostConsole(); sfxDingDing();
 }
 function openClueSetupModal(){
   const nextTeams = prompt('How many Detective Teams for 8–10 players? (2 to 5)', String(clueTeamCount));
-  if(nextTeams !== null){
-    const n = Math.max(2, Math.min(5, parseInt(nextTeams,10) || 4));
-    clueTeamCount = n;
-  }
+  if(nextTeams !== null) clueTeamCount = Math.max(2, Math.min(5, parseInt(nextTeams,10) || 4));
   const nextPin = prompt('Set/update Host PIN for Envelope & Card Ledger (4+ digits):', clueHostPin);
-  if(nextPin && nextPin.trim().length >= 4){
-    clueHostPin = nextPin.trim();
-    localStorage.setItem('fgn_clue_pin', clueHostPin);
-  }
+  if(nextPin && nextPin.trim().length >= 4){ clueHostPin = nextPin.trim(); localStorage.setItem('fgn_clue_pin', clueHostPin); }
   clueTurn = clueTurn % clueTeamCount;
-  renderClueBoard();
-  renderClueHostConsole();
+  renderClueBoard(); renderClueHostConsole();
 }
 function toggleClueHostConsole(){
   if(clueHostUnlocked){ lockClueHostConsole(); return; }
   const entered = prompt('Enter Host PIN to unlock Envelope & Card Ledger:');
-  if(entered !== clueHostPin){
-    sfxBuzzer();
-    alert('Incorrect Host PIN.');
-    return;
-  }
-  clueHostUnlocked = true;
-  renderClueHostConsole();
-  clearTimeout(clueAutoLockTimer);
-  clueAutoLockTimer = setTimeout(()=>lockClueHostConsole(), 20000);
+  if(entered !== clueHostPin){ sfxBuzzer(); alert('Incorrect Host PIN.'); return; }
+  clueHostUnlocked = true; renderClueHostConsole();
+  clearTimeout(clueAutoLockTimer); clueAutoLockTimer = setTimeout(()=>lockClueHostConsole(), 20000);
 }
-function lockClueHostConsole(){
-  clueHostUnlocked = false;
-  clearTimeout(clueAutoLockTimer);
-  renderClueHostConsole();
-}
+function lockClueHostConsole(){ clueHostUnlocked = false; clearTimeout(clueAutoLockTimer); renderClueHostConsole(); }
 function renderClueHostConsole(){
-  const btn = document.getElementById('clue-host-toggle-btn');
-  const msg = document.getElementById('clue-host-locked-msg');
-  const box = document.getElementById('clue-host-console');
-  const pill = document.getElementById('clue-cast-pill');
+  const btn = document.getElementById('clue-host-toggle-btn'), msg = document.getElementById('clue-host-locked-msg'), box = document.getElementById('clue-host-console'), pill = document.getElementById('clue-cast-pill');
   if(!btn || !msg || !box) return;
-  if(!clueHostUnlocked){
-    btn.textContent = 'Unlock Host Console';
-    msg.style.display = 'block';
-    box.style.display = 'none';
-    if(pill) pill.textContent = 'Cast Mode: Envelope Locked';
-    return;
-  }
-  btn.textContent = 'Hide Envelope';
-  msg.style.display = 'none';
-  box.style.display = 'block';
-  if(pill) pill.textContent = 'Host Console Unlocked (Auto-locks in 20s)';
-  const env = document.getElementById('clue-envelope-box');
-  if(env && clueSolution){
-    env.textContent = `SEALED ENVELOPE: ${clueSolution.s} • ${clueSolution.w} • ${clueSolution.r}`;
-  }
+  if(!clueHostUnlocked){ btn.textContent='Unlock Host Console'; msg.style.display='block'; box.style.display='none'; if(pill) pill.textContent='Cast Mode: Envelope Locked'; return; }
+  btn.textContent='Hide Envelope'; msg.style.display='none'; box.style.display='block'; if(pill) pill.textContent='Host Console Unlocked (Auto-locks in 20s)';
+  const env = document.getElementById('clue-envelope-box'); if(env && clueSolution) env.textContent=`SEALED ENVELOPE: ${clueSolution.s} • ${clueSolution.w} • ${clueSolution.r}`;
   const ledger = document.getElementById('clue-hands-ledger');
-  if(ledger){
-    if(!clueHands.length){
-      ledger.innerHTML = '<em>No hands dealt yet. Click "Deal 27 Cards to Teams" to assign private clues.</em>';
-    } else {
-      ledger.innerHTML = clueHands.map((cards,i)=>`<div><strong>Team ${i+1} (${cards.length}):</strong> ${cards.join(', ')}</div>`).join('');
-    }
-  }
+  if(ledger) ledger.innerHTML = !clueHands.length ? '<em>No hands dealt yet. Click "Deal 27 Cards to Teams" to assign private clues.</em>' : clueHands.map((cards,i)=>`<div><strong>Team ${i+1} (${cards.length}):</strong> ${cards.join(', ')}</div>`).join('');
 }
 function initClueGame(){
-  clueSolution = {
-    s: CLUE_SUSPECTS[Math.floor(Math.random()*CLUE_SUSPECTS.length)].name,
-    w: CLUE_WEAPONS[Math.floor(Math.random()*CLUE_WEAPONS.length)],
-    r: CLUE_ROOMS[Math.floor(Math.random()*CLUE_ROOMS.length)]
-  };
+  clueSolution = { s: CLUE_SUSPECTS[Math.floor(Math.random()*CLUE_SUSPECTS.length)].name, w: CLUE_WEAPONS[Math.floor(Math.random()*CLUE_WEAPONS.length)], r: CLUE_ROOMS[Math.floor(Math.random()*CLUE_ROOMS.length)] };
   clueTurn = 0; clueCrossed = new Set(); clueEliminated = new Set(); clueHands = [];
   const populate = (id, arr) => { const el=document.getElementById(id); if(el) el.innerHTML=arr.map(x=>`<option value="${x}">${x}</option>`).join(''); };
-  populate('clue-sus-sel', CLUE_SUSPECTS.map(x=>x.name));
-  populate('clue-weap-sel', CLUE_WEAPONS);
-  populate('clue-room-sel', CLUE_ROOMS);
-  renderClueBoard();
-  renderClueHostConsole();
+  populate('clue-sus-sel', CLUE_SUSPECTS.map(x=>x.name)); populate('clue-weap-sel', CLUE_WEAPONS); populate('clue-room-sel', CLUE_ROOMS);
+  renderClueBoard(); renderClueHostConsole();
   document.getElementById('clue-status').textContent = 'New mystery sealed! Unlock Host Console with PIN to deal 27 cards.';
 }
 function renderClueBoard(){
@@ -1182,69 +1082,44 @@ function renderClueBoard(){
   const elimBadge = clueEliminated.has(clueTurn) ? ' (ELIMINATED)' : '';
   document.getElementById('clue-turn-pill').textContent = `Team ${clueTurn+1} of ${clueTeamCount} Turn${elimBadge}`;
   const tbar = document.getElementById('clue-team-bar');
-  if(tbar){
-    tbar.innerHTML = Array.from({length:clueTeamCount},(_,i)=>{
-      const active = i===clueTurn;
-      const elim = clueEliminated.has(i);
-      return `<span class="pill" style="border-color:${active?'var(--gold-hi)':'rgba(255,255,255,0.2)'};opacity:${elim?0.45:1};">Team ${i+1}${elim?' ❌':''}</span>`;
-    }).join('');
-  }
+  if(tbar) tbar.innerHTML = Array.from({length:clueTeamCount},(_,i)=>`<span class="pill" style="border-color:${i===clueTurn?'var(--gold-hi)':'rgba(255,255,255,0.2)'};opacity:${clueEliminated.has(i)?0.45:1};">Team ${i+1}${clueEliminated.has(i)?' ❌':''}</span>`).join('');
   grid.innerHTML = CLUE_ROOMS.map((room,i)=>{
     const sus = CLUE_SUSPECTS[i % CLUE_SUSPECTS.length];
-    return `<div style="background:linear-gradient(180deg,#1b3b75,#0d1d3b);border:2px solid var(--gold);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:5px;">
-      <div style="font-weight:800;font-size:0.84rem;color:var(--gold-hi);">${room}</div>
-      <div style="display:flex;align-items:center;gap:6px;font-size:0.76rem;">${portraitSvg(sus.color)}<span>${sus.name}</span></div>
-    </div>`;
+    return `<div style="background:linear-gradient(180deg,#1b3b75,#0d1d3b);border:2px solid var(--gold);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:5px;"><div style="font-weight:800;font-size:0.84rem;color:var(--gold-hi);">${room}</div><div style="display:flex;align-items:center;gap:6px;font-size:0.76rem;">${portraitSvg(sus.color)}<span>${sus.name}</span></div></div>`;
   }).join('');
   const renderChips = (id, items) => {
     const el=document.getElementById(id); if(!el) return;
     el.innerHTML = items.map(item=>{
       const off = clueCrossed.has(item);
-      return `<button class="btn" style="padding:4px 8px;font-size:0.76rem;opacity:${off?0.4:1};text-decoration:${off?'line-through':'none'};" onclick="toggleClueCross('${item.replace(/'/g,"\\'")}')">${item}</button>`;
+      return `<button class="btn clue-chip-btn" data-clue-item="${encodeURIComponent(item)}" style="padding:4px 8px;font-size:0.76rem;opacity:${off?0.4:1};text-decoration:${off?'line-through':'none'};">${item}</button>`;
     }).join('');
   };
   renderChips('clue-sus-list', CLUE_SUSPECTS.map(x=>x.name));
   renderChips('clue-weap-list', CLUE_WEAPONS);
   renderChips('clue-room-list', CLUE_ROOMS);
 }
-function toggleClueCross(item){ if(clueCrossed.has(item)) clueCrossed.delete(item); else clueCrossed.add(item); renderClueBoard(); }
-function rollClueDice(){
-  sfxDiceRoll();
-  const d1 = Math.floor(Math.random()*6)+1, d2 = Math.floor(Math.random()*6)+1;
-  document.getElementById('clue-dice-readout').textContent = `🔍 Dice: ${d1} + ${d2} (Moves: ${d1+d2})`;
-  document.getElementById('clue-status').textContent = `Team ${clueTurn+1} rolled ${d1} + ${d2} through the magnifying lens — make a Suggestion!`;
-}
-function makeClueSuggestion(){
-  const s=document.getElementById('clue-sus-sel').value, w=document.getElementById('clue-weap-sel').value, r=document.getElementById('clue-room-sel').value;
-  sfxDingDing();
-  document.getElementById('clue-status').textContent = `Team ${clueTurn+1} suggests: ${s} + ${w} + ${r}. Host: check dealt hands clockwise & show 1 card privately.`;
-}
+document.addEventListener('click', (e)=>{
+  const btn = e.target.closest('.clue-chip-btn');
+  if(!btn) return;
+  toggleClueCross(decodeURIComponent(btn.dataset.clueItem || ''));
+});
+function toggleClueCross(item){ if(!item) return; if(clueCrossed.has(item)) clueCrossed.delete(item); else clueCrossed.add(item); renderClueBoard(); }
+function rollClueDice(){ sfxDiceRoll(); const d1=Math.floor(Math.random()*6)+1, d2=Math.floor(Math.random()*6)+1; document.getElementById('clue-dice-readout').textContent=`🔍 Dice: ${d1} + ${d2} (Moves: ${d1+d2})`; document.getElementById('clue-status').textContent=`Team ${clueTurn+1} rolled ${d1} + ${d2} through the magnifying lens — make a Suggestion!`; }
+function makeClueSuggestion(){ const s=document.getElementById('clue-sus-sel').value, w=document.getElementById('clue-weap-sel').value, r=document.getElementById('clue-room-sel').value; sfxDingDing(); document.getElementById('clue-status').textContent=`Team ${clueTurn+1} suggests: ${s} + ${w} + ${r}. Host: check dealt hands clockwise & show 1 card privately.`; }
 function makeClueAccusation(){
-  if(clueEliminated.has(clueTurn)){
-    sfxBuzzer();
-    document.getElementById('clue-status').textContent = `Team ${clueTurn+1} is eliminated from Final Accusations!`;
-    return;
-  }
+  if(clueEliminated.has(clueTurn)){ sfxBuzzer(); document.getElementById('clue-status').textContent=`Team ${clueTurn+1} is eliminated from Final Accusations!`; return; }
   const s=document.getElementById('clue-sus-sel').value, w=document.getElementById('clue-weap-sel').value, r=document.getElementById('clue-room-sel').value;
-  if(s===clueSolution.s && w===clueSolution.w && r===clueSolution.r){
-    sfxWin();
-    awardTargetValue(`team:${clueTurn % state.teamCount}`, 1000);
-    document.getElementById('clue-status').textContent = `CASE SOLVED by Team ${clueTurn+1}! +1,000 pts awarded (${s}, ${w}, ${r}).`;
-  } else {
-    sfxBuzzer();
-    clueEliminated.add(clueTurn);
-    document.getElementById('clue-status').textContent = `Incorrect accusation! Team ${clueTurn+1} is eliminated from Final Accusations.`;
-    nextClueTurn();
-  }
+  if(s===clueSolution.s && w===clueSolution.w && r===clueSolution.r){ sfxWin(); awardTargetValue(`team:${clueTurn % state.teamCount}`, 1000); document.getElementById('clue-status').textContent=`CASE SOLVED by Team ${clueTurn+1}! +1,000 pts awarded (${s}, ${w}, ${r}).`; }
+  else { sfxBuzzer(); clueEliminated.add(clueTurn); document.getElementById('clue-status').textContent=`Incorrect accusation! Team ${clueTurn+1} is eliminated from Final Accusations.`; nextClueTurn(); }
 }
 function nextClueTurn(){ clueTurn=(clueTurn+1)%clueTeamCount; advancePlayerTurn(true); renderClueBoard(); }
 initClueGame();
-
 
 // KAHOOT-STYLE INDIVIDUAL SCORING, PODIUM & QR CODES
 const kahootState = {
   roomCode: (localStorage.getItem('fgn_kahoot_room') || 'FAMILY26'),
   baseUrl: (localStorage.getItem('fgn_kahoot_url') || ''),
+  activeModalMode: 'trivia',
   players: JSON.parse(localStorage.getItem('fgn_kahoot_players') || 'null') || [
     {name:'Player 1', score:0, correct:0},
     {name:'Player 2', score:0, correct:0},
@@ -1271,31 +1146,45 @@ function awardKahootRightAnswer(selId, basePts){
   const idx = sel ? parseInt(sel.value,10) : 0;
   const p = kahootState.players[idx] || kahootState.players[0];
   if(!p) return;
-  const timerBonus = Math.max(0, (timerState.remaining || 0) * 10);
-  const totalGain = basePts + timerBonus;
-  p.score += totalGain;
+  const gk = selId === 'osm-player-sel' ? 'outsmarted' : 'trivia';
+  const remaining = Math.max(0, Number(timers?.[gk]?.left) || 0);
+  const timerBonus = remaining * 10;
+  p.score += basePts + timerBonus;
   p.correct += 1;
-  saveKahoot();
-  renderKahootSelectors();
+  saveKahoot(); renderKahootSelectors(); sfxDingDing();
 }
-function addKahootPlayer(){
+function addKahootPlayer(mode){
   if(kahootState.players.length >= 12) return;
   const n = kahootState.players.length + 1;
   kahootState.players.push({name:`Player ${n}`, score:0, correct:0});
-  saveKahoot(); renderKahootSelectors(); openKahootQrModal('trivia');
+  saveKahoot(); renderKahootSelectors(); openKahootQrModal(mode || kahootState.activeModalMode || 'trivia');
 }
 function renameKahootPlayer(idx, val){
   if(!kahootState.players[idx]) return;
   kahootState.players[idx].name = (val || `Player ${idx+1}`).trim().slice(0,24);
   saveKahoot(); renderKahootSelectors();
 }
-function resetKahootScores(){
+function resetKahootScores(mode){
   kahootState.players.forEach(p=>{ p.score=0; p.correct=0; });
-  saveKahoot(); renderKahootSelectors(); openPodiumModal('trivia');
+  saveKahoot(); renderKahootSelectors(); openPodiumModal(mode || kahootState.activeModalMode || 'trivia');
 }
+function syncKahootFromLiveLeaderboard({ players }){
+  if(!Array.isArray(players) || !players.length) return;
+  kahootState.players = players.map((p,i)=>({
+    name: (p.name || p.nickname || `Player ${i+1}`).trim().slice(0,24),
+    score: Number(p.score) || 0,
+    correct: Number(p.correct) || 0
+  }));
+  saveKahoot(); renderKahootSelectors();
+  const modal = document.getElementById('kahoot-modal');
+  if(modal?.classList.contains('open') && modal.dataset.view === 'podium'){
+    openPodiumModal(kahootState.activeModalMode);
+  }
+}
+window.fgnSyncLiveLeaderboard = syncKahootFromLiveLeaderboard;
+
 function drawPseudoQr(canvas, text){
-  const ctx = canvas.getContext('2d');
-  const size = 21, cell = Math.floor(canvas.width / size);
+  const ctx = canvas.getContext('2d'), size = 21, cell = Math.floor(canvas.width / size);
   ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,canvas.width,canvas.height);
   ctx.fillStyle = '#0f172a';
   let hash = 2166136261;
@@ -1303,59 +1192,49 @@ function drawPseudoQr(canvas, text){
   const isFinder = (r,c)=> (r<7&&c<7)||(r<7&&c>=size-7)||(r>=size-7&&c<7);
   for(let r=0;r<size;r++){
     for(let c=0;c<size;c++){
-      if(isFinder(r,c)){
-        const border = (r===0||r===6||c===0||c===6||(r>=2&&r<=4&&c>=2&&c<=4));
-        if(border) ctx.fillRect(c*cell, r*cell, cell, cell);
-      } else {
-        const bit = ((hash >>> ((r*7+c*13)%24)) ^ (r*31 + c*17)) & 1;
-        if(bit) ctx.fillRect(c*cell, r*cell, cell, cell);
-      }
+      if(isFinder(r,c)){ if((r===0||r===6||c===0||c===6||(r>=2&&r<=4&&c>=2&&c<=4))) ctx.fillRect(c*cell, r*cell, cell, cell); }
+      else if(((hash >>> ((r*7+c*13)%24)) ^ (r*31 + c*17)) & 1) ctx.fillRect(c*cell, r*cell, cell, cell);
     }
   }
 }
 function openKahootQrModal(mode){
-  const title = document.getElementById('kahoot-modal-title');
-  const body = document.getElementById('kahoot-modal-body');
+  kahootState.activeModalMode = mode || 'trivia';
+  const modal = document.getElementById('kahoot-modal'); modal.dataset.view = 'qr';
+  const title = document.getElementById('kahoot-modal-title'), body = document.getElementById('kahoot-modal-body');
   title.textContent = '📱 Kahoot Player QR Codes (Hosted Link Required for Phone Sync)';
   const base = kahootState.baseUrl || 'https://YOUR-HOSTED-LINK/game-night.html';
   body.innerHTML = `
-    <p style="font-size:0.86rem;color:var(--muted);margin-bottom:8px;">
-      <strong>Important:</strong> Phones cannot open a <code>file:///</code> download from your PC. Upload this HTML file to a web host (GitHub Pages, Netlify, etc.), paste the link below, and each player can scan their QR code.
-    </p>
+    <p style="font-size:0.86rem;color:var(--muted);margin-bottom:8px;"><strong>Important:</strong> Phones cannot open a <code>file:///</code> download from your PC. Upload this HTML file to a web host (GitHub Pages, Netlify, etc.), paste the link below, and each player can scan their QR code.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
       <input id="kahoot-url-inp" type="text" value="${kahootState.baseUrl}" placeholder="https://your-site.example/game-night.html" style="flex:1;min-width:220px;">
       <input id="kahoot-room-inp" type="text" value="${kahootState.roomCode}" placeholder="Room Code" style="width:120px;">
-      <button class="btn btn-gold" onclick="saveKahootUrlFromModal('${mode}')">Save Link</button>
-      <button class="btn" onclick="addKahootPlayer()">+ Add Player</button>
+      <button class="btn btn-gold" onclick="saveKahootUrlFromModal('${kahootState.activeModalMode}')">Save Link</button>
+      <button class="btn" onclick="addKahootPlayer('${kahootState.activeModalMode}')">+ Add Player</button>
     </div>
     <div class="qr-grid" id="kahoot-qr-grid"></div>
   `;
   const grid = document.getElementById('kahoot-qr-grid');
   kahootState.players.forEach((p,i)=>{
-    const joinUrl = `${base}?mode=${mode}&room=${encodeURIComponent(kahootState.roomCode)}&player=${i+1}`;
-    const card = document.createElement('div');
-    card.className = 'qr-card';
+    const joinUrl = `${base}?mode=${kahootState.activeModalMode}&room=${encodeURIComponent(kahootState.roomCode)}&player=${i+1}`;
+    const card = document.createElement('div'); card.className = 'qr-card';
     card.innerHTML = `<input value="${p.name}" style="width:100%;text-align:center;font-weight:700;" onchange="renameKahootPlayer(${i},this.value)"><canvas width="112" height="112"></canvas><div style="font-size:0.72rem;color:var(--muted);word-break:break-all;">Player ${i+1} • ${p.score} pts</div>`;
-    grid.appendChild(card);
-    drawPseudoQr(card.querySelector('canvas'), joinUrl);
+    grid.appendChild(card); drawPseudoQr(card.querySelector('canvas'), joinUrl);
   });
-  document.getElementById('kahoot-modal').classList.add('open');
+  modal.classList.add('open');
 }
 function saveKahootUrlFromModal(mode){
-  const u = document.getElementById('kahoot-url-inp');
-  const r = document.getElementById('kahoot-room-inp');
+  const u = document.getElementById('kahoot-url-inp'), r = document.getElementById('kahoot-room-inp');
   if(u) kahootState.baseUrl = u.value.trim();
   if(r) kahootState.roomCode = (r.value.trim() || 'FAMILY26').toUpperCase();
   saveKahoot(); openKahootQrModal(mode);
 }
 function openPodiumModal(mode){
-  const title = document.getElementById('kahoot-modal-title');
-  const body = document.getElementById('kahoot-modal-body');
+  kahootState.activeModalMode = mode || 'trivia';
+  const modal = document.getElementById('kahoot-modal'); modal.dataset.view = 'podium';
+  const title = document.getElementById('kahoot-modal-title'), body = document.getElementById('kahoot-modal-body');
   title.textContent = '🏆 Kahoot Final Standings — Winner, Runner-Up & 2nd Runner-Up';
   const ranked = kahootState.players.slice().sort((a,b)=> b.score - a.score || b.correct - a.correct);
-  const p1 = ranked[0] || {name:'—',score:0,correct:0};
-  const p2 = ranked[1] || {name:'—',score:0,correct:0};
-  const p3 = ranked[2] || {name:'—',score:0,correct:0};
+  const p1 = ranked[0] || {name:'—',score:0,correct:0}, p2 = ranked[1] || {name:'—',score:0,correct:0}, p3 = ranked[2] || {name:'—',score:0,correct:0};
   body.innerHTML = `
     <div class="podium-wrap">
       <div class="podium-slot podium-2"><div>🥈 Runner-Up</div><div style="font-size:1.15rem;font-weight:900;">${p2.name}</div><div>${p2.score} pts • ${p2.correct} ✓</div></div>
@@ -1367,25 +1246,26 @@ function openPodiumModal(mode){
       <tbody>${ranked.map((p,i)=>`<tr style="border-bottom:1px solid rgba(255,255,255,0.08);"><td>#${i+1}</td><td>${p.name}</td><td>${p.correct}</td><td><strong>${p.score}</strong></td></tr>`).join('')}</tbody>
     </table>
     <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end;">
-      <button class="btn btn-red" onclick="resetKahootScores()">Reset Player Scores</button>
+      <button class="btn btn-red" onclick="resetKahootScores('${kahootState.activeModalMode}')">Reset Player Scores</button>
     </div>
   `;
-  document.getElementById('kahoot-modal').classList.add('open');
+  modal.classList.add('open');
 }
 function closeKahootModal(){ document.getElementById('kahoot-modal').classList.remove('open'); }
 renderKahootSelectors();
-
 </script>
-  <!-- KAHOOT QR & PODIUM MODAL -->
-  <div class="modal-backdrop" id="kahoot-modal" onclick="if(event.target===this)closeKahootModal()">
-    <div class="modal-card" style="max-width:760px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
-        <h2 id="kahoot-modal-title" style="color:var(--gold-hi); margin:0;">Kahoot Player QR Codes</h2>
-        <button class="btn" onclick="closeKahootModal()">✕ Close</button>
-      </div>
-      <div id="kahoot-modal-body"></div>
+
+<!-- KAHOOT QR & PODIUM MODAL -->
+<div class="modal-backdrop" id="kahoot-modal" onclick="if(event.target===this)closeKahootModal()">
+  <div class="modal-card" style="max-width:760px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+      <h2 id="kahoot-modal-title" style="color:var(--gold-hi); margin:0;">Kahoot Player QR Codes</h2>
+      <button class="btn" onclick="closeKahootModal()">✕ Close</button>
     </div>
+    <div id="kahoot-modal-body"></div>
   </div>
+</div>
+
 <script type="module">
   import { KahootHostSync, firebaseConfig } from "./kahoot-sync.js";
 
@@ -1401,7 +1281,9 @@ renderKahootSelectors();
 
   hostSync.watchLeaderboard(({ players, teamScores, answerCount }) => {
     console.log("Live room update:", { players, teamScores, answerCount });
+    window.fgnSyncLiveLeaderboard?.({ players, teamScores, answerCount });
   });
+
   window.fgnPublishTriviaDOM = async (durationSec = 30) => {
     if (!window.fgnPublishQuestion) return;
     const qEl = document.getElementById("trivia-q");
